@@ -52,7 +52,7 @@ fork easy to update from `gogordon-iu/gigi`.
 
 ## Wednesday, December 2 (laptop only)
 
-- [ ] **1. Package skeleton.** The two empty `__init__.py` files and a
+- [x] **1. Package skeleton.** The two empty `__init__.py` files and a
   placeholder `social_practice.py` with a `main()` and
   `if __name__ == "__main__": main()`. Do not add the activity to
   `gigi/activities/__init__.py`.
