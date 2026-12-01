@@ -24,8 +24,9 @@ Then open and follow **exactly** the matching task file:
 | `face-voice` | `team/tasks/face-voice.md` | Ishika |
 | `gestures` | `team/tasks/gestures.md` | Varuna |
 
-If the branch is `main` or something else, STOP and tell the user to switch to
-their own branch first (see `team/README.md`, section "Daily Git routine").
+If the branch is `main` or something else, STOP and ask the user which of the
+four branches is theirs, then switch to it (`git checkout <branch>`). The user
+may also tell you their branch directly in their first message; trust that.
 
 ## Step 2: Read the shared contract
 
@@ -52,6 +53,14 @@ and tell the user to ask the owner listed in `team/CONTRACT.md`.
    your work" in the task file and show the user the output.
 8. Explain to the user, in simple words, what you changed and why. The team
    members are not experienced programmers.
+9. Git: commit only your own files, with a short clear message, and push to
+   the user's branch (`scenarios`, `face-voice`, `gestures` or `core`).
+   Never push to `main`, never create a new branch, and never open a pull
+   request unless the user asks. If your tool forces a new branch, tell the
+   user so they can let Pratham know.
+10. Install only the packages your task file names (for example
+    `pip install pillow`). Never run `pip install -e .` (Gigi itself is not
+    needed for these tasks).
 
 ## Background you can rely on
 

@@ -34,59 +34,54 @@ and checked on a normal laptop.
 | **Mon Dec 7** | Rehearsal with slides. Record backup video. | | | |
 | **Tue Dec 8** | **Demo** | | | |
 
-## One-time setup (everyone, about 15 minutes)
+## One-time setup (everyone, about 10 minutes)
 
-1. Install **Git** (https://git-scm.com/downloads), **GitHub Desktop**
-   (https://desktop.github.com), and **Python 3.10, 3.11 or 3.12**
-   (https://www.python.org/downloads, tick "Add Python to PATH" on Windows).
-2. Accept the collaborator invite Pratham sends you on GitHub.
-3. In GitHub Desktop: File > Clone repository > `pratham-mody/gigi`.
-4. Switch to your branch: in GitHub Desktop click "Current branch" at the top
-   and pick your branch (`scenarios`, `face-voice` or `gestures`).
-5. Open the folder in your AI coding tool (Claude Code, Cursor, VS Code with
-   Copilot, or similar).
-6. You do NOT need to run `pip install -e .` or install Gigi. Your task only
-   needs Python plus one or two small packages listed in your task file.
+We use an AI coding agent that works on GitHub directly: it opens the repo,
+edits files, runs the checks, and pushes to your branch. Nothing to install
+on your laptop.
 
-The repository has some large model files. If cloning is slow, that is normal
-the first time.
+1. Accept the collaborator invite Pratham sends you (email or
+   https://github.com/notifications).
+2. Open your agent and connect GitHub:
+   - **Claude Pro:** go to https://claude.ai/code, connect your GitHub
+     account, and give it access to `pratham-mody/gigi`.
+   - **ChatGPT Plus:** go to https://chatgpt.com/codex, connect your GitHub
+     account, and set up an environment for `pratham-mody/gigi`.
+3. Pick the repository `pratham-mody/gigi` and **your branch**:
+   `scenarios` (Khushi), `face-voice` (Ishika) or `gestures` (Varuna).
+4. You do NOT need to install Gigi. Your task file lists the one or two small
+   packages your checks need; the agent installs them itself.
 
-## Starting a session with your AI assistant
+## Starting a session with your AI agent
 
-Paste this as your first message every time:
+Paste this as your first message every time (replace `<branch>` with your
+branch name):
 
-> Read AGENTS.md, then team/CONTRACT.md, then the task file for my current
-> git branch. Tell me in simple words what is already done and what the next
-> unchecked item in the checklist is. Then do only that item, run its check,
-> and show me the result.
+> I'm working on the `<branch>` branch of this repo. Read AGENTS.md, then
+> team/CONTRACT.md, then team/tasks/`<branch>`.md. Tell me in simple words
+> what is already done and what the next unchecked item in the checklist is.
+> Then do only that item, run its check, show me the result, and commit and
+> push it to the `<branch>` branch. Do not create a new branch.
 
-If you use a chat website (ChatGPT, Claude.ai) instead of an editor tool,
-upload or paste `AGENTS.md`, `team/CONTRACT.md` and your task file at the
-start of the chat.
+Tips:
+- One checklist item per session keeps the agent focused.
+- Always look at the check output it shows you. If a check fails, say
+  "the check failed, fix it and run it again".
+- If the agent pushed to a new branch anyway (Codex sometimes does), tell
+  Pratham; it is easy to fix.
+- To see the preview GIFs, open them on github.com in your branch
+  (`team/previews/...`).
 
-## Daily Git routine (GitHub Desktop)
+## Start of each day
 
-1. **Start of the day:** click "Fetch origin", then "Pull origin".
-   Then Branch > "Update from main" (gets everyone's merged work).
-2. **While working:** after each finished checklist item, write a short
-   summary (for example "Add sp_wave gesture") and click "Commit to
-   <your branch>".
-3. **End of the day:** click "Push origin".
-4. **When your work is ready (Friday by 6 pm at the latest):** click
-   "Create Pull Request", target branch `main`, and tell Pratham on the group
-   chat.
+Ask your agent: "Update my branch with the latest main, then tell me what is
+next in my checklist." This brings in everyone's merged work.
 
-Command-line version, if you prefer it:
+## Friday: open your pull request
 
-```
-git checkout <your-branch>
-git pull
-git merge origin/main
-# ...work...
-git add <your files>
-git commit -m "Short description"
-git push
-```
+On https://github.com/pratham-mody/gigi click **Pull requests > New pull
+request**, set base `main` and compare `<your branch>`, click **Create pull
+request**, and tell Pratham in the group chat. Deadline: Friday 6 pm.
 
 ## Rules that keep merging painless
 
