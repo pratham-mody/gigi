@@ -135,7 +135,7 @@ class PlayTests(unittest.TestCase):
         listens = [c for c in robot.calls if c[0] == "listen"]
         self.assertEqual([c[1] for c in listens], [8.0, 10.0])
         self.assertTrue(all(c[2] is False for c in listens))
-        self.assertEqual(robot.face.feedback_states[:2], ["listening", None])
+        self.assertIn(None, robot.face.feedback_states)  # ear cleared after listening
         self.assertEqual([t.result for t in log], ["full_intro", "has_time"])
 
     def test_speaking_eyes_and_reaction_face(self):

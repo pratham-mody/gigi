@@ -93,7 +93,12 @@ TEAM_EXPRESSIONS: dict[str, Any] = _optional_attr("sp_expressions", "EXPRESSIONS
 TEAM_GESTURES: dict[str, Any] = _optional_attr("sp_gestures", "SP_GESTURES", {})
 TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_FIXES", {})
 
-DEFAULT_SILENCE_SECONDS = 2.0  # Pause that ends the student's turn (1.5 cut off mid-sentence pauses in the laptop test).
+# Pause that ends the student's turn. Gigi's Whisper listener only refreshes
+# its "speech seen" time once per 2 s audio buffer (WhisperAudioProcessor
+# buffer_duration=2.0 in hearing.py), plus transcription time. A pause at or
+# below ~2 s therefore stops listening mid-sentence (seen in the laptop test
+# with 1.5 s). 3.0 s leaves room for that; Gigi's own default is 3.5 s.
+DEFAULT_SILENCE_SECONDS = 3.0
 
 
 class _NullLogger:
@@ -296,8 +301,7 @@ class SocialPracticeRunner:
             self._print("No hearing subsystem; treating as silence.")
             return ""
         hearing.texts = []
-        if getattr(robot, "face", None) is not None:
-            robot.face.feedback_state = "listening"
+        # Gigi's listener shows the listening ear itself when it starts.
         started = time.time()
         try:
             robot.listen_backchannel(timeout=seconds, show_camera_feed=False)

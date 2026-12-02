@@ -85,8 +85,8 @@ WHAT_TO_WATCH = """
    line the reaction face plays (smile for happy, look-up for celebrating).
 3. LISTENING: the listening ear appears while Gigi waits for you, and NOT
    while Gigi is talking.
-4. TURN-TAKING: after you stop talking, Gigi should answer within about 2 to
-   3 seconds. The report at the end shows how long each listen took.
+4. TURN-TAKING: after you stop talking, Gigi should answer within about 3 to
+   5 seconds, and must NOT cut you off mid-sentence. The report shows timings.
 5. SILENCE: stay quiet once; Gigi should say a "no rush" line and listen again.
 6. GESTURES: on a laptop servos are simulated, so nothing moves; check the
    console for "Gesture ... not defined yet" lines until sp_gestures.py exists.
@@ -145,7 +145,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("scenario", nargs="?", help="Scenario id or JSON path (default: built-in demo)")
     parser.add_argument("--typed", action="store_true", help="Type replies instead of using the microphone")
     parser.add_argument("--mic-check", action="store_true", help="Only measure listening (3 tries)")
-    parser.add_argument("--silence", type=float, default=2.0, help="Pause in seconds that ends a turn (default 2.0)")
+    parser.add_argument("--silence", type=float, default=3.0, help="Pause in seconds that ends a turn (default 3.0)")
     parser.add_argument("--log", help="Folder for a text-only session log")
     args = parser.parse_args(argv)
 
