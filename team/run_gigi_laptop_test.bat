@@ -35,8 +35,8 @@ goto :run
 
 :installed
 echo.
-echo [2/4] Environment already exists, updating Gigi only...
-"%ROOT%\.venv\Scripts\python.exe" -m pip install -e . --no-deps || goto :fail
+echo [2/4] Environment already exists, adding any missing packages...
+"%ROOT%\.venv\Scripts\python.exe" tools\sp_setup_windows.py --update || goto :fail
 
 :run
 echo.
