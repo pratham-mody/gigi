@@ -17,6 +17,8 @@ the formats defined there.**
 - `src/gigi/activities/social_practice/common/sp_proximity.py`
 - `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`
 - `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`
+- `.github/workflows/team-checks.yml` (fast CI for our files; Gigi's own CI
+  workflow currently fails on Ubuntu 24.04 at `libgl1-mesa-glx`, unrelated to us)
 - `team/` docs (`README.md`, `CONTRACT.md`, `tasks/`, `reference/`,
   `robot_session.md`), `AGENTS.md`, `CLAUDE.md`,
   `.github/copilot-instructions.md`
