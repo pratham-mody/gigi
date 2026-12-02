@@ -198,13 +198,11 @@ on) and **listen steps** (Gigi says something, then waits for the student).
   "face": "happy",
   "gesture": "sp_wave",
   "listen": true,
-  "save_as": "name",
   "answers": [
     {
       "type": "full_intro",
       "match_any": ["nice to meet you"],
-      "say": "Nice to meet you too, {name}! That's a friendly way to introduce yourself.",
-      "say_without_slot": "Nice to meet you too! That's a friendly way to introduce yourself.",
+      "say": "Nice to meet you too! That's a friendly way to introduce yourself.",
       "face": "celebrating",
       "gesture": "sp_celebrate",
       "next": "small_talk"
@@ -214,8 +212,7 @@ on) and **listen steps** (Gigi says something, then waits for the student).
       "match_any": [],
       "max_words": 6,
       "match_none": ["what", "sorry", "repeat", "pardon"],
-      "say": "Nice to meet you, {name}! You can also say 'Nice to meet you!' back.",
-      "say_without_slot": "Nice to meet you! You can also say 'Nice to meet you!' back.",
+      "say": "Nice to meet you! You can also say 'Nice to meet you!' back.",
       "face": "nod",
       "gesture": null,
       "next": "small_talk"
@@ -266,13 +263,13 @@ optional `explain`, optional `say_without_slot`, and `next`.
 | `next` | required | not allowed | Step id, or `END`. |
 | `explain` | optional | optional | Extra sentence Gigi says after `say` (the "why" behind the social rule). |
 | `say_without_slot` | see slot rule | see slot rule | Required when `say` or `explain` contains a placeholder (section "Slot placeholders"). |
-| `save_as` | not allowed | optional | One of `name`, `day`, `time`, `place`. The runner tries to pull this detail out of the student's reply. |
+| `save_as` | not allowed | optional | One of `day`, `time`, `place` (never `name`, see "Slot placeholders"). The runner tries to pull this detail out of the student's reply. |
 | `answers` | not allowed | required | List of 1 to 8 answer types, checked in order; the first one that matches wins. Put the most specific first. |
 | `fallback` | not allowed | required | Used when no answer type matches. |
-| `silence` | not allowed | required | Said once if the student says nothing for 8 seconds. Then Gigi listens again. |
+| `silence` | not allowed | required | Said once if the student says nothing for the whole listening time (12 seconds by default). Then Gigi listens again. |
 | `max_retries` | not allowed | required | Number from 1 to 3. |
 | `after_max_retries` | not allowed | required | Used when fallback has happened `max_retries` times. Must give an example answer and move on. |
-| `listen_seconds` | not allowed | optional | How long to wait for an answer, default 8. |
+| `listen_seconds` | not allowed | optional | How long to wait for an answer, default 12. Normal replies end earlier: Gigi stops listening about 3 seconds after the student stops talking. |
 
 ### Answer type fields
 
@@ -284,7 +281,7 @@ optional `explain`, optional `say_without_slot`, and `next`.
 | `match_none` | no | Phrases. If ANY appears, this type does NOT match. |
 | `min_words` / `max_words` | no | Word count limits for the reply. |
 | `say`, `face`, `gesture` | yes | Gigi's reaction. |
-| `say_without_slot` | required if `say` contains `{name}`, `{day}`, `{time}` or `{place}` | Used when the detail could not be found. |
+| `say_without_slot` | required if `say` contains `{day}`, `{time}` or `{place}` | Used when the detail could not be found. |
 | `explain` | no | Extra "why" sentence after `say`. |
 | `next` | yes | Step id, `RETRY` (ask the same step again), or `END`. |
 
@@ -304,7 +301,12 @@ Matching rules the runner uses (so you can write good phrases):
 
 ### Slot placeholders
 
-`{name}`, `{day}`, `{time}`, `{place}` can be used in any `say` text **after**
+**Gigi never says the student's name back** (team decision, Dec 2). In the
+laptop test, speech recognition heard "Pratham" as "Bratang", and most of our
+users have non-English names. Saying a wrong name is worse than saying none,
+so `{name}` and `save_as: "name"` are not used in scenario files.
+
+`{day}`, `{time}`, `{place}` can be used in any `say` text **after**
 the step that captured them with `save_as`. Every `say` that contains a
 placeholder must have a matching `say_without_slot`.
 
@@ -341,7 +343,7 @@ placeholder must have a matching `say_without_slot`.
 - Lip sync while Gigi talks.
 - Turns to the student and wakes up when the IR sensor sees someone, then asks
   which scenario to practice.
-- Silence timer (8 s default) and retry counting.
+- Silence timer (12 s default) and retry counting.
 - Never moves two gestures at once; waits for a gesture to finish.
 - Ignores the microphone while Gigi is talking.
 - Saves only text logs, never audio or video.

@@ -126,7 +126,7 @@ fork easy to update from `gogordon-iu/gigi`.
 
 ## Thursday, December 3 (laptop, then robot if possible)
 
-- [ ] **8. `sp_runner.py`**: plays a `ScenarioFlow` on the robot. Test on your
+- [x] **8. `sp_runner.py`**: plays a `ScenarioFlow` on the robot. Test on your
   laptop first with `GIGI_IS_ROBOT=false` (webcam mic and speakers; servos
   are simulated). Facts from the Gigi codebase you will need:
 

@@ -144,7 +144,11 @@ _NAME_STOPWORDS = {
     "okay", "oh", "pleasure", "please", "pretty", "really", "repeat", "say",
     "so", "sorry", "sure", "thank", "thanks", "that", "the", "this", "to",
     "too", "uh", "um", "very", "well", "what", "whats", "yeah", "yes", "you",
-    "your",
+    "your", "going", "gonna", "gotta", "wanna", "trying", "here", "there",
+    "fine", "busy", "tired", "happy", "glad", "ready", "back", "new", "done",
+    "sure", "afraid", "still", "now", "right", "all", "on", "in", "at", "not",
+    "an", "student", "international", "bad", "doing", "having", "working",
+    "studying", "looking", "learning", "excited", "confused", "lost",
 }
 _NAME_PREFIXES = ["my name is", "name is", "call me", "this is", "i am", "im", "its"]
 
@@ -161,7 +165,12 @@ _PLACE_STOP = {"at", "on", "in", "by", "and", "tomorrow", "today", "am", "pm", "
 
 
 def _valid_name_word(word: str) -> bool:
-    return word.isalpha() and 2 <= len(word) <= 15 and word not in _NAME_STOPWORDS
+    return (
+        word.isalpha()
+        and 2 <= len(word) <= 15
+        and word not in _NAME_STOPWORDS
+        and not (word.endswith("ing") and len(word) > 5)  # "im studying", not a name
+    )
 
 
 def _extract_name(text: str) -> str | None:
