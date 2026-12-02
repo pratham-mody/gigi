@@ -341,8 +341,11 @@ placeholder must have a matching `say_without_slot`.
 
 - Shows the listening ear icon while listening.
 - Lip sync while Gigi talks.
-- Turns to the student and wakes up when the IR sensor sees someone, then asks
-  which scenario to practice.
+- Sleeps until a student arrives, then turns to the front and asks which
+  scenario to practice. Wake-up is chosen automatically: the IR sensor if it
+  is fitted and working, a spoken greeting ("hi", "hey", "hello", "Gigi"), or
+  the Enter key. While asleep, Gigi discards everything it hears.
+- Offers another scenario after `END`, then says goodbye.
 - Silence timer (12 s default) and retry counting.
 - Never moves two gestures at once; waits for a gesture to finish.
 - Ignores the microphone while Gigi is talking.

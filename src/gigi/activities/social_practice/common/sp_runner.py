@@ -126,8 +126,9 @@ class OperatorConsole:
     """Reads one-letter override commands from the terminal in the background.
 
     ``n`` = treat the reply as the first answer type, ``f`` = fallback,
-    ``s`` = skip the step, ``q`` = quit. Commands are applied after the
-    current listening window ends. Say out loud if you use one in the demo.
+    ``s`` = skip the step, ``q`` = quit, and a plain Enter = wake Gigi while
+    it is asleep. Commands are applied after the current listening window
+    ends. Say out loud if you use one in the demo.
     """
 
     COMMANDS = {"n": "first", "f": "fallback", "s": "skip", "q": "quit"}
@@ -139,12 +140,13 @@ class OperatorConsole:
 
     def start(self) -> "OperatorConsole":
         self._thread.start()
-        print("[Operator] Overrides: n = first answer, f = fallback, s = skip step, q = quit (then Enter)")
+        print("[Operator] Enter = wake Gigi | n = first answer, f = fallback, s = skip step, q = quit (then Enter)")
         return self
 
     def _read(self) -> None:
         for line in self._stream:
-            command = self.COMMANDS.get(line.strip().lower()[:1])
+            text = line.strip().lower()
+            command = "wake" if not text else self.COMMANDS.get(text[:1])
             if command:
                 self._queue.put(command)
 
@@ -287,8 +289,12 @@ class SocialPracticeRunner:
 
     # --- Listening ----------------------------------------------------------------
 
-    def listen(self, seconds: float) -> str:
-        """Return what the student said within ``seconds`` ('' = silence)."""
+    def listen(self, seconds: float, record: bool = True) -> str:
+        """Return what the student said within ``seconds`` ('' = silence).
+
+        ``record=False`` (used while Gigi sleeps and listens for a greeting)
+        keeps the transcript out of the timing report and the console.
+        """
         if self.typed_input is not None:
             try:
                 return self.typed_input("You (typed): ").strip()
@@ -310,8 +316,10 @@ class SocialPracticeRunner:
                 robot.face.feedback_state = None
         waited = time.time() - started
         text = " ".join(t.strip() for t in hearing.texts if t and t.strip()).strip()
-        self.listen_timings.append({"limit": seconds, "waited": round(waited, 2), "heard": text})
-        self._print(f"Heard ({waited:.1f} s of {seconds:g} s): '{text}'")
+        hearing.texts = []
+        if record:
+            self.listen_timings.append({"limit": seconds, "waited": round(waited, 2), "heard": text})
+            self._print(f"Heard ({waited:.1f} s of {seconds:g} s): '{text}'")
         return text
 
     # --- Scenario loop ------------------------------------------------------------
@@ -339,6 +347,8 @@ class SocialPracticeRunner:
             if self.quit_requested:
                 break
             command = self.operator.poll() if self.operator else None
+            while command == "wake":  # Enter during a scenario means nothing.
+                command = self.operator.poll()
             if command == "quit":
                 self.quit_requested = True
                 break

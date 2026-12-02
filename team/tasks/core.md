@@ -179,7 +179,7 @@ fork easy to update from `gogordon-iu/gigi`.
 
 ## Friday, December 4
 
-- [ ] **10. `sp_proximity.py`**: VL53L1X on the same I2C bus as the PCA9685
+- [x] **10. `sp_proximity.py`**: VL53L1X on the same I2C bus as the PCA9685
   (Gigi uses `/dev/i2c-3`; check with `sudo i2cdetect -y 3`: expect `0x29`
   for the sensor and `0x40` for the servo board). Library: `pip install
   vl53l1x` in the robot's `.venv` (needs internet on the robot once: Ethernet
@@ -190,7 +190,7 @@ fork easy to update from `gogordon-iu/gigi`.
   `available = False` and the entry point falls back to "say hi or press
   Enter to start". Never crash the activity because of the sensor.
 
-- [ ] **11. `social_practice.py` entry point**
+- [x] **11. `social_practice.py` entry point**
   - Args: `--scenario <id>` (skip the menu), `--no-proximity`.
   - Startup: robot, disable vision, register gestures, `sleeping` face,
     `sp_sleep_pose`.
