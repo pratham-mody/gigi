@@ -94,6 +94,12 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(robot.hearing.silence_duration, sp_runner.DEFAULT_SILENCE_SECONDS)
         self.assertIn("sp_wave", registry)
         self.assertIn("home", registry)
+        # Gigi's conversation logger is replaced by a no-op unless logging was asked for.
+        self.assertIsNone(robot.logger.log_conversation("User", "secret"))
+        robot2 = FakeRobot([])
+        robot2.logger = "real"
+        make_runner(robot2, log_dir="/tmp/sp_logs_test")
+        self.assertEqual(robot2.logger, "real")
 
     def test_default_expressions_cover_contract_names(self):
         names = {"idle", "sleeping", "happy", "listening", "thinking", "celebrating",

@@ -145,7 +145,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("scenario", nargs="?", help="Scenario id or JSON path (default: built-in demo)")
     parser.add_argument("--typed", action="store_true", help="Type replies instead of using the microphone")
     parser.add_argument("--mic-check", action="store_true", help="Only measure listening (3 tries)")
-    parser.add_argument("--silence", type=float, default=1.5, help="Pause in seconds that ends a turn (default 1.5)")
+    parser.add_argument("--silence", type=float, default=2.0, help="Pause in seconds that ends a turn (default 2.0)")
     parser.add_argument("--log", help="Folder for a text-only session log")
     args = parser.parse_args(argv)
 

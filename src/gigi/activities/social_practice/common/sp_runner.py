@@ -93,7 +93,14 @@ TEAM_EXPRESSIONS: dict[str, Any] = _optional_attr("sp_expressions", "EXPRESSIONS
 TEAM_GESTURES: dict[str, Any] = _optional_attr("sp_gestures", "SP_GESTURES", {})
 TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_FIXES", {})
 
-DEFAULT_SILENCE_SECONDS = 1.5  # Pause that ends the student's turn.
+DEFAULT_SILENCE_SECONDS = 2.0  # Pause that ends the student's turn (1.5 cut off mid-sentence pauses in the laptop test).
+
+
+class _NullLogger:
+    """Stands in for Gigi's InteractionLogger so no conversation text is saved."""
+
+    def __getattr__(self, name: str) -> Callable[..., None]:
+        return lambda *args, **kwargs: None
 
 
 def apply_pronunciation(text: str, fixes: dict[str, str]) -> str:
@@ -191,6 +198,10 @@ class SocialPracticeRunner:
         robot.show_camera_feed = False
         # No voice-print speaker recognition.
         robot.voice_encoder = None
+        # Gigi's own InteractionLogger saves every conversation line under
+        # data/users/. Keep nothing unless a text log was explicitly requested.
+        if self.log_dir is None:
+            robot.logger = _NullLogger()
         # End the student's turn after a short pause instead of 3.5 s.
         if getattr(robot, "hearing", None) is not None:
             robot.hearing.silence_duration = self.silence_seconds
