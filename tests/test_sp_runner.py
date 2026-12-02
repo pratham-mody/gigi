@@ -1,0 +1,196 @@
+"""Tests for the Social Practice robot runner, using a stand-in robot.
+
+The stand-in records every call the runner makes (speech, face frames,
+gestures, listening), so the runner logic is tested without hardware or a
+Gigi install.
+"""
+
+import copy
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+COMMON_DIR = (
+    Path(__file__).resolve().parent.parent
+    / "src" / "gigi" / "activities" / "social_practice" / "common"
+)
+sys.path.insert(0, str(COMMON_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import sp_runner  # noqa: E402
+from test_sp_flow import SCENARIO  # noqa: E402
+
+
+class FakeFace:
+    def __init__(self):
+        self.frames = []
+        self.feedback_states = []
+        self._feedback = None
+        self.vision = "camera"
+
+    @property
+    def feedback_state(self):
+        return self._feedback
+
+    @feedback_state.setter
+    def feedback_state(self, value):
+        self._feedback = value
+        self.feedback_states.append(value)
+
+    def generate_face(self, parts_selected, delay=0.5, **kwargs):
+        self.frames.append((parts_selected, delay))
+
+
+class FakeHearing:
+    def __init__(self):
+        self.texts = []
+        self.silence_duration = 3.5
+
+
+class FakeRobot:
+    """Records calls in self.calls; replies come from self.replies."""
+
+    def __init__(self, replies):
+        self.face = FakeFace()
+        self.hearing = FakeHearing()
+        self.vision = "camera"
+        self.voice_encoder = "encoder"
+        self.replies = list(replies)
+        self.calls = []
+
+    def run_character(self, viseme_data=None, face_data=None, movement_data=None, **kwargs):
+        self.calls.append(("run", viseme_data["text"] if viseme_data else None, face_data, movement_data))
+
+    def listen_backchannel(self, timeout=15, show_camera_feed=True):
+        self.calls.append(("listen", timeout, show_camera_feed))
+        reply = self.replies.pop(0) if self.replies else ""
+        self.hearing.texts = [reply] if reply else []
+
+
+GESTURES = {"sp_wave": [{"time": 1.0, "motors": {"right_shoulder": 0.5}}],
+            "sp_shrug": [{"time": 0.5, "motors": {"right_shoulder": 0.3}}]}
+
+
+def make_runner(robot, **kwargs):
+    registry = {"home": []}
+    options = dict(expressions={}, gestures=GESTURES, pronunciation={"Gigi": "Gee-gee"},
+                   gesture_registry=registry, verbose=False)
+    options.update(kwargs)
+    runner = sp_runner.SocialPracticeRunner(robot, **options)
+    runner.prepare_robot()
+    return runner, registry
+
+
+class PrepareTests(unittest.TestCase):
+    def test_privacy_and_timing_settings(self):
+        robot = FakeRobot([])
+        runner, registry = make_runner(robot)
+        self.assertIsNone(robot.vision)
+        self.assertIsNone(robot.face.vision)
+        self.assertIsNone(robot.voice_encoder)
+        self.assertTrue(robot.disable_face_tracking)
+        self.assertEqual(robot.hearing.silence_duration, sp_runner.DEFAULT_SILENCE_SECONDS)
+        self.assertIn("sp_wave", registry)
+        self.assertIn("home", registry)
+
+    def test_default_expressions_cover_contract_names(self):
+        names = {"idle", "sleeping", "happy", "listening", "thinking", "celebrating",
+                 "encouraging", "puzzled", "understanding", "nod"}
+        self.assertEqual(set(sp_runner.DEFAULT_EXPRESSIONS), names)
+
+
+class HelperTests(unittest.TestCase):
+    def test_pronunciation_whole_words_only(self):
+        fixes = {"Gigi": "Gee-gee", "PM": "P M"}
+        self.assertEqual(sp_runner.apply_pronunciation("Hi, I'm Gigi! See you at 2 PM.", fixes),
+                         "Hi, I'm Gee-gee! See you at 2 P M.")
+        self.assertEqual(sp_runner.apply_pronunciation("Gigis pm", {"Gigi": "X"}), "Gigis pm")
+
+    def test_frame_to_parts(self):
+        parts = sp_runner.frame_to_parts({"eyes": ["blink", "4"], "mouth": ["smile", 8], "seconds": 1})
+        self.assertEqual(parts, {"Eyes": ("blink", ["4"]), "Mouth": ("smile", ["8"])})
+
+
+class PlayTests(unittest.TestCase):
+    def test_full_scenario_calls(self):
+        robot = FakeRobot(["Hi I'm Alex, nice to meet you", "two pm"])
+        runner, _ = make_runner(robot)
+        log = runner.run_scenario(copy.deepcopy(SCENARIO))
+        spoken = [c[1] for c in robot.calls if c[0] == "run"]
+        self.assertEqual(spoken[:3], ["Let's practice.", "This is a talk step.", "What's your name?"])
+        self.assertIn("Nice to meet you too, Alex!", spoken)
+        self.assertIn("See you at 2 PM, Alex!", spoken)
+        # Gesture passed through only when defined.
+        first = robot.calls[0]
+        self.assertEqual(first[3], "sp_wave")
+        # Listening uses the step's seconds and never the camera feed.
+        listens = [c for c in robot.calls if c[0] == "listen"]
+        self.assertEqual([c[1] for c in listens], [8.0, 10.0])
+        self.assertTrue(all(c[2] is False for c in listens))
+        self.assertEqual(robot.face.feedback_states[:2], ["listening", None])
+        self.assertEqual([t.result for t in log], ["full_intro", "has_time"])
+
+    def test_speaking_eyes_and_reaction_face(self):
+        robot = FakeRobot([])
+        runner, _ = make_runner(robot)
+        runner.say("Great job!", face="celebrating", gesture=None)
+        _, text, face_data, movement = robot.calls[-1]
+        eyes = face_data["parts"]["Eyes"]
+        self.assertEqual(eyes[0], "idle")
+        self.assertTrue(len(eyes[1]) >= 3 and set(eyes[1]) == {"1"})  # held during speech
+        self.assertIsNone(movement)
+        self.assertEqual(len(robot.face.frames), len(sp_runner.DEFAULT_EXPRESSIONS["celebrating"]))
+
+    def test_unknown_gesture_and_face_do_not_crash(self):
+        robot = FakeRobot([])
+        runner, _ = make_runner(robot)
+        runner.say("Hello Gigi", face="not_a_face", gesture="sp_not_defined")
+        _, text, _, movement = robot.calls[-1]
+        self.assertEqual(text, "Hello Gee-gee")
+        self.assertIsNone(movement)
+
+    def test_silence_then_fallbacks(self):
+        robot = FakeRobot(["", "", "sorry what", "sorry what", "sorry what"])
+        runner, _ = make_runner(robot)
+        runner.run_scenario(copy.deepcopy(SCENARIO))
+        spoken = [c[1] for c in robot.calls if c[0] == "run"]
+        self.assertIn("No rush!", spoken)
+        self.assertIn("Example: I'm Alex. Let's go on.", spoken)
+
+    def test_typed_input_mode(self):
+        robot = FakeRobot([])
+        replies = iter(["Alex", "3 pm"])
+        runner, _ = make_runner(robot, typed_input=lambda prompt: next(replies))
+        log = runner.run_scenario(copy.deepcopy(SCENARIO))
+        self.assertEqual([t.result for t in log], ["name_only", "has_time"])
+        self.assertFalse(any(c[0] == "listen" for c in robot.calls))
+
+    def test_operator_override_and_quit(self):
+        robot = FakeRobot(["mumble", "mumble"])
+        console = sp_runner.OperatorConsole(stream=io.StringIO(""))
+        console._queue.put("first")
+        runner, _ = make_runner(robot, operator=console)
+        log = runner.run_scenario(copy.deepcopy(SCENARIO))
+        self.assertEqual(log[0].result, "full_intro")
+
+        robot2 = FakeRobot(["mumble"])
+        console2 = sp_runner.OperatorConsole(stream=io.StringIO(""))
+        console2._queue.put("quit")
+        runner2, _ = make_runner(robot2, operator=console2)
+        runner2.run_scenario(copy.deepcopy(SCENARIO))
+        self.assertTrue(runner2.quit_requested)
+
+    def test_text_log_written_only_when_requested(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            robot = FakeRobot(["Alex", "2 pm"])
+            runner, _ = make_runner(robot, log_dir=tmp)
+            runner.run_scenario(copy.deepcopy(SCENARIO))
+            files = list(Path(tmp).glob("*.json"))
+            self.assertEqual(len(files), 1)
+            self.assertIn("listen_timings", files[0].read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()
