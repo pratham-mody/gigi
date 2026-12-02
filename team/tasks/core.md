@@ -17,6 +17,8 @@ the formats defined there.**
 - `src/gigi/activities/social_practice/common/sp_proximity.py`
 - `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`
 - `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`
+- `.github/workflows/team-checks.yml` (fast CI for our files; Gigi's own CI
+  workflow currently fails on Ubuntu 24.04 at `libgl1-mesa-glx`, unrelated to us)
 - `team/` docs (`README.md`, `CONTRACT.md`, `tasks/`, `reference/`,
   `robot_session.md`), `AGENTS.md`, `CLAUDE.md`,
   `.github/copilot-instructions.md`
@@ -52,12 +54,12 @@ fork easy to update from `gogordon-iu/gigi`.
 
 ## Wednesday, December 2 (laptop only)
 
-- [ ] **1. Package skeleton.** The two empty `__init__.py` files and a
+- [x] **1. Package skeleton.** The two empty `__init__.py` files and a
   placeholder `social_practice.py` with a `main()` and
   `if __name__ == "__main__": main()`. Do not add the activity to
   `gigi/activities/__init__.py`.
 
-- [ ] **2. `sp_matcher.py`** (no `gigi` imports)
+- [x] **2. `sp_matcher.py`** (no `gigi` imports)
   - `normalize(text) -> str`: lowercase; remove apostrophes first (`i'm` to
     `im`), then replace other punctuation with spaces; number words to digits
     (`one` ... `twelve`, `thirty`, `fifteen`, so `two thirty pm` becomes
@@ -84,7 +86,7 @@ fork easy to update from `gogordon-iu/gigi`.
       `morning`, `afternoon`, `evening`.
     - `place`: words after `at the` / `in the` (up to 4 words).
 
-- [ ] **3. `sp_flow.py`** (no `gigi` imports): the scenario state machine
+- [x] **3. `sp_flow.py`** (no `gigi` imports): the scenario state machine
   shared by the simulator and the robot runner, so both behave identically.
   - `@dataclass Action`: `kind` (`"say"`, `"listen"`, `"end"`), `text`,
     `face`, `gesture`, `listen_seconds`, `matched_type` (for logs).
@@ -104,17 +106,17 @@ fork easy to update from `gogordon-iu/gigi`.
     a text is missing, use `say_without_slot` instead.
   - `END`: return `Action("end")`.
 
-- [ ] **4. `tools/sp_chat_sim.py`**: `python tools/sp_chat_sim.py
+- [x] **4. `tools/sp_chat_sim.py`**: `python tools/sp_chat_sim.py
   s1_meeting_someone`. Loads the scenario JSON by path, drives
   `ScenarioFlow`, prints `[face | gesture] Gigi: text`, reads `You: ` input
   (empty line = silence, `/quit` exits), and prints `(matched: <type>)` or
   `(fallback)` after each reply. Import `sp_matcher` / `sp_flow` by file path.
 
-- [ ] **5. `tools/sp_check_matching.py`**: runs every `tests_*.json` against
+- [x] **5. `tools/sp_check_matching.py`**: runs every `tests_*.json` against
   `classify`, prints `PASS` / `FAIL step: "reply" expected X got Y`, a summary,
   and exits 1 on any failure.
 
-- [ ] **6. Tests** `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`:
+- [x] **6. Tests** `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`:
   normalization, the `not bad` / `not sure` traps, short-phrase word
   boundaries, slot extraction, retry and silence behavior, placeholder
   fallback. Use a small inline scenario dict, not Khushi's files.

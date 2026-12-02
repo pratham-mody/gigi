@@ -1,0 +1,43 @@
+name: Team Compass checks
+
+# Fast checks for the Social Practice activity. They use only the files in
+# this repository (no Gigi install, no models), so they finish in under a
+# minute and run on every team branch and pull request.
+
+on:
+  push:
+    branches: [main, core, scenarios, face-voice, gestures]
+  pull_request:
+    branches: [main]
+
+jobs:
+  social-practice:
+    name: Social Practice checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install preview dependencies
+        run: pip install pillow matplotlib
+
+      - name: Unit tests (test_sp_*.py)
+        run: python -m unittest discover -s tests -p "test_sp_*.py" -v
+
+      - name: Validate scenario files
+        run: |
+          if [ -f tools/sp_validate_scenarios.py ] && ls src/gigi/activities/social_practice/scenarios/s*.json >/dev/null 2>&1; then
+            python tools/sp_validate_scenarios.py
+          else
+            echo "No validator or scenario files yet; skipping."
+          fi
+
+      - name: Check scenario test cases against the matcher
+        run: python tools/sp_check_matching.py
