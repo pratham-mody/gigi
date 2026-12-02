@@ -128,6 +128,11 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(kinds(actions)[-1], "listen")
         self.assertEqual(self.flow.current, "plan")
 
+    def test_slot_not_saved_from_fallback_reply(self):
+        self.flow.start()
+        self.flow.on_reply("sorry what is Maria")  # fallback (match_none: what/sorry)
+        self.assertNotIn("name", self.flow.slots)
+
     def test_operator_overrides(self):
         self.flow.start()
         actions = self.flow.force_first_answer()

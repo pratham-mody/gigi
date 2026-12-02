@@ -88,6 +88,10 @@ class SlotTests(unittest.TestCase):
         self.assertIsNone(m.extract_slot("name", "I'm good"))
         self.assertIsNone(m.extract_slot("name", "what?"))
         self.assertIsNone(m.extract_slot("name", "sorry can you repeat that"))
+        # Laptop test: Whisper turned gibberish into "I'm going to..." / "I'm gonna make".
+        self.assertIsNone(m.extract_slot("name", "I'm going to have a look"))
+        self.assertIsNone(m.extract_slot("name", "and I'm gonna make a little"))
+        self.assertIsNone(m.extract_slot("name", "I'm studying here"))
 
     def test_day(self):
         self.assertEqual(m.extract_slot("day", "How about Sunday?"), "Sunday")

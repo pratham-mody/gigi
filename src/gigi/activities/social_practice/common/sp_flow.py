@@ -124,12 +124,14 @@ class ScenarioFlow:
             return self.on_silence()
         step_id = self.current
         step = self.steps[step_id]
+        answer = sp_matcher.classify(step, text)
         slot = step.get("save_as")
-        if slot in SLOT_NAMES:
+        # Only keep a detail from a reply that matched an answer type: an
+        # off-topic or misheard reply must not leave a wrong name behind.
+        if answer is not None and slot in SLOT_NAMES:
             value = sp_matcher.extract_slot(slot, text)
             if value:
                 self.slots[slot] = value
-        answer = sp_matcher.classify(step, text)
         if answer is None:
             self.log.append(TurnLog(step_id, text, "FALLBACK", dict(self.slots)))
             return self._miss()
