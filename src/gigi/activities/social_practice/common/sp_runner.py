@@ -274,7 +274,11 @@ class SocialPracticeRunner:
     def listen(self, seconds: float) -> str:
         """Return what the student said within ``seconds`` ('' = silence)."""
         if self.typed_input is not None:
-            return self.typed_input("You (typed): ").strip()
+            try:
+                return self.typed_input("You (typed): ").strip()
+            except (EOFError, KeyboardInterrupt):
+                self.quit_requested = True
+                return ""
         robot = self.robot
         hearing = getattr(robot, "hearing", None)
         if hearing is None:
@@ -317,6 +321,8 @@ class SocialPracticeRunner:
             if listen_for is None:
                 break
             reply = self.listen(listen_for)
+            if self.quit_requested:
+                break
             command = self.operator.poll() if self.operator else None
             if command == "quit":
                 self.quit_requested = True
