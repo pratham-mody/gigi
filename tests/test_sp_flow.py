@@ -77,7 +77,7 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(texts(actions), ["Let's practice.", "This is a talk step.", "What's your name?"])
         self.assertEqual(actions[0].gesture, "sp_wave")
         self.assertIsNone(actions[1].gesture)  # explain never repeats the gesture
-        self.assertEqual(actions[-1].listen_seconds, 8.0)
+        self.assertEqual(actions[-1].listen_seconds, 12.0)
         self.assertEqual(self.flow.current, "greet")
 
     def test_slot_filled_and_reused(self):

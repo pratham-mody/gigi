@@ -51,7 +51,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
               "sp_wave_goodbye", "sp_celebrate", "sp_shrug", "sp_head_shake",
               "sp_thinking_look", "sp_small_neck_move", "sp_invite",
               "sp_explain_direction"]
-  SLOTS = ["name", "day", "time", "place"]
+  SLOTS = ["day", "time", "place"]  # never "name" (see CONTRACT.md)
   ```
 
   Checks for each scenario file (`s*.json`):
@@ -84,10 +84,10 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
       `after_max_retries` has `say`, `face`, `gesture`, `next` (step id or `END`).
   11. Every `next` is `END`, `RETRY` (answers and fallback only), or an
       existing step id.
-  12. Any `say` or `explain` containing `{name}`, `{day}`, `{time}` or
-      `{place}` must have `say_without_slot` in the same object, and that slot
-      must be captured by some step's `save_as` in the same file. Placeholders
-      other than these four are errors.
+  12. Any `say` or `explain` containing `{day}`, `{time}` or `{place}` must
+      have `say_without_slot` in the same object, and that slot must be
+      captured by some step's `save_as` in the same file. `{name}` and any
+      other placeholder are errors (Gigi never says the student's name back).
   13. Every step is reachable from `start_step`, and `END` is reachable.
 
   Checks for each test file (`tests_*.json`):
@@ -171,12 +171,12 @@ Pratham's runner and tests line up. "L" = listen step, "T" = talk step.
 
 | Step id | Kind | Gigi says (from design) | Answer types in this order -> next |
 |---|---|---|---|
-| `greet` | L, `save_as: "name"` | "Hi! I'm Gigi. I don't think we've met before. What's your name?" (face `happy`, gesture `sp_wave`) | `full_intro` (says nice to meet you) -> `small_talk`; `name_only` (empty `match_any`, `max_words` 6, `match_none` what/sorry/repeat/pardon) -> `small_talk` |
+| `greet` | L | "Hi! I'm Gigi. I don't think we've met before. What's your name?" (face `happy`, gesture `sp_wave`). Reactions never repeat the name: "Nice to meet you too!" | `full_intro` (says nice to meet you) -> `small_talk`; `name_only` (empty `match_any`, `max_words` 6, `match_none` what/sorry/repeat/pardon) -> `small_talk` |
 | `small_talk` | L | "So, how's your day going?" | `positive_ask_back` (match_any good/great/fine/well/not bad/pretty good, match_all `you`) -> `whats_up`; `negative` (tired/bad/stressed/long day/not great/awful, match_none not bad/not too bad) -> `whats_up`; `positive` (good/great/fine/well/not bad/okay) -> `whats_up` |
 | `whats_up` | L | "When a classmate says 'What's up?', what would you say?" | `short_casual` (not much/nothing much/nothing/just/chilling/heading, `max_words` 8) -> `pause_intro`; `long_answer` (empty match_any, `min_words` 9) -> `pause_intro` |
 | `pause_intro` | T | "Sometimes conversations have little pauses. That's completely normal! You can ask a simple question to keep things going." (face `thinking`, gesture `sp_thinking_look`) | next `campus_question` |
 | `campus_question` | L | "What do you like doing around campus?" | `library_study` -> `closing`; `gym_sports` -> `closing`; `food_coffee` -> `closing`; `dont_know` (dont know/not sure/nothing really) -> `closing`; `any_activity` (empty match_any, `min_words` 2, match_none what/sorry/repeat) -> `closing` (generic reply "That sounds fun! How did you get into that?" is NOT a question to answer; write it as "That sounds fun! That's a great thing to bring up in small talk.") |
-| `closing` | L | "It was nice meeting you, {name}! I'll see you around." (+ `say_without_slot`) | `friendly_goodbye` (nice meeting you/nice to meet you/see you/bye/take care/later) -> `END` with `explain` about closing phrases |
+| `closing` | L | "It was nice meeting you! I'll see you around." | `friendly_goodbye` (nice meeting you/nice to meet you/see you/bye/take care/later) -> `END` with `explain` about closing phrases |
 
 ### Scenario 2: `s2_asking_for_help`, start step `set_scene`
 

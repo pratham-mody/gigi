@@ -44,7 +44,7 @@ except ImportError:  # Loaded as a plain module from tools/ or tests/.
 
 END = "END"
 RETRY = "RETRY"
-DEFAULT_LISTEN_SECONDS = 8.0
+DEFAULT_LISTEN_SECONDS = 12.0
 SLOT_NAMES = ("name", "day", "time", "place")
 _PLACEHOLDER = re.compile(r"\{(name|day|time|place)\}")
 

@@ -154,8 +154,9 @@ These change how the scenarios are written in JSON. They exist because
 scripted replies can only react to answer types Gigi can recognize.
 
 1. **Names (S1 step 2):** speech recognition often misspells names, especially
-   non-Western ones. Every line with `{name}` needs a `say_without_slot`
-   version, and Gigi only uses the name when the runner is confident.
+   non-Western ones (the laptop test heard "Pratham" as "Bratang"). Gigi
+   never repeats the student's name: "Nice to meet you, Alex!" becomes "Nice
+   to meet you!", and the closing becomes "It was nice meeting you!".
 2. **"How's your day going?" (S1 step 3):** add a negative answer type
    ("tired", "bad", "stressed", "long day", "not great") with a kind reply
    ("Oh no, I hope it gets better! It's okay to be honest in small talk.").

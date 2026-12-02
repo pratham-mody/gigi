@@ -44,11 +44,11 @@ DEMO_SCENARIO = {
     "steps": {
         "greet": {
             "say": "Hi! I'm Gigi. What's your name?", "face": "happy", "gesture": "sp_wave",
-            "listen": True, "save_as": "name",
+            "listen": True,
             "answers": [
                 {"type": "any_name", "match_any": [], "max_words": 8,
                  "match_none": ["what", "sorry", "repeat"],
-                 "say": "Nice to meet you, {name}!", "say_without_slot": "Nice to meet you!",
+                 "say": "Nice to meet you!",
                  "face": "celebrating", "gesture": "sp_celebrate", "next": "day"},
             ],
             "fallback": {"say": "That's okay! You can say: I'm Alex.", "face": "encouraging",
