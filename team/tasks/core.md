@@ -15,7 +15,8 @@ the formats defined there.**
 - `src/gigi/activities/social_practice/common/sp_flow.py`
 - `src/gigi/activities/social_practice/common/sp_runner.py`
 - `src/gigi/activities/social_practice/common/sp_proximity.py`
-- `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`
+- `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`, `tools/sp_try_runner.py`,
+  `tools/sp_setup_windows.py`, `tools/sp_robot_check.py`
 - `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`
 - `.github/workflows/team-checks.yml` (fast CI for our files; Gigi's own CI
   workflow currently fails on Ubuntu 24.04 at `libgl1-mesa-glx`, unrelated to us)
@@ -231,7 +232,7 @@ fork easy to update from `gogordon-iu/gigi`.
   - Calibration: if `motorData_calibrated.json` is missing or uncalibrated,
     run `gigi calibrate` tonight, not Saturday.
 
-- [ ] **14. Write `team/robot_session.md`**: the Saturday run sheet (who does
+- [x] **14. Write `team/robot_session.md`**: the Saturday run sheet (who does
   what, in what order, and how to log fixes).
 
 ## Saturday, December 5 (group on Gigi)
