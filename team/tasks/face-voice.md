@@ -83,7 +83,7 @@ face engine; you never call the face engine yourself.
   Add a short comment above each expression saying when it is used (copy the
   meaning from the contract).
 
-- [ ] **2. Unit test** `tests/test_sp_expressions.py`
+- [x] **2. Unit test** `tests/test_sp_expressions.py`
 
   `unittest.TestCase` that loads `sp_expressions.py` **by file path** with
   `importlib.util.spec_from_file_location` (never `import gigi...`), and checks:
