@@ -57,7 +57,7 @@ face engine; you never call the face engine yourself.
 
 ### Wednesday, December 2
 
-- [ ] **1. Expression data** `sp_expressions.py`
+- [x] **1. Expression data** `sp_expressions.py`
 
   Pure data: no imports except `from typing import Dict, List`. One
   top-level variable `EXPRESSIONS` with exactly these 10 keys:
