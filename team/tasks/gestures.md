@@ -160,7 +160,7 @@ you never call the motors yourself.
 
 ### Friday, December 4
 
-- [ ] **5. Final pass:** re-read the scenario design
+- [x] **5. Final pass:** re-read the scenario design
   (`team/reference/scenario_design.md`, "Reusable nonverbal behavior library")
   and make sure each gesture matches its description. Re-run the test and the
   previewer.

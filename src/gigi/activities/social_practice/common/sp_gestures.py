@@ -31,8 +31,11 @@ SP_GESTURES: Dict[str, List[Dict[str, Any]]] = {
     ],
 
     # Start of every interaction: torso and neck slowly to center (face front).
+    # Design doc: the torso turns toward the student first, THEN the neck
+    # centers (the neck holds still while the torso moves).
     "sp_turn_to_student": [
-        {"time": 1.5, "motors": {"torso": 0.0, "neck": 0.0}},
+        {"time": 1.5, "motors": {"torso": 0.0}},
+        {"time": 2.3, "motors": {"neck": 0.0}},
     ],
 
     # Going to sleep / idle: torso and neck turned slightly away, shoulders
@@ -105,10 +108,10 @@ SP_GESTURES: Dict[str, List[Dict[str, Any]]] = {
     ],
 
     # Clarifying, understanding, gentle reaction: neck small move to one side
-    # and back.
+    # and back. Design doc: "small, slow neck movement" (calm, not a jolt).
     "sp_small_neck_move": [
-        {"time": 0.5, "motors": {"neck": 0.15 * NECK_LEFT}},
-        {"time": 1.1, "motors": {"neck": 0.0}},
+        {"time": 0.8, "motors": {"neck": 0.15 * NECK_LEFT}},
+        {"time": 1.6, "motors": {"neck": 0.0}},
     ],
 
     # Suggesting an activity: right shoulder raises a little and lowers.
