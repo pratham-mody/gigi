@@ -60,7 +60,7 @@ you never call the motors yourself.
 
 ### Wednesday, December 2
 
-- [ ] **1. Gesture data** `sp_gestures.py`
+- [x] **1. Gesture data** `sp_gestures.py`
 
   Pure data: no imports except `from typing import Any, Dict, List`.
 
