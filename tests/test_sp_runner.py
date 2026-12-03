@@ -110,6 +110,39 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(set(sp_runner.DEFAULT_EXPRESSIONS), names)
 
 
+class EndOfTurnWatchTests(unittest.TestCase):
+    def test_ends_turn_after_words_stop(self):
+        class Hearing:
+            last_vad_speech_time = None
+
+            def transcribe_with_dedup(self, audio, language="en"):
+                return audio
+
+        hearing = Hearing()
+        now = [100.0]
+        watch = sp_runner.EndOfTurnWatch(hearing, 3.0, clock=lambda: now[0])
+        watch.start()
+        self.assertFalse(watch.tick())                      # no words yet: keep listening
+        hearing.transcribe_with_dedup("")                   # noise: no words
+        self.assertIsNone(watch.last_words_at)
+        hearing.transcribe_with_dedup("my name is")
+        now[0] = 102.0
+        self.assertFalse(watch.tick())                      # still talking
+        hearing.transcribe_with_dedup("Pratham")
+        now[0] = 104.9
+        self.assertFalse(watch.tick())
+        now[0] = 105.1
+        self.assertTrue(watch.tick())                       # 3 s without new words
+        self.assertLess(hearing.last_vad_speech_time, 0)
+        watch.stop()
+        self.assertNotIn("transcribe_with_dedup", vars(hearing))  # wrapper removed
+
+    def test_no_transcriber_is_harmless(self):
+        watch = sp_runner.EndOfTurnWatch(object(), 3.0).start()
+        self.assertFalse(watch.tick())
+        watch.stop()
+
+
 class HelperTests(unittest.TestCase):
     def test_pronunciation_whole_words_only(self):
         fixes = {"Gigi": "Gee-gee", "PM": "P M"}

@@ -110,6 +110,78 @@ DEFAULT_VAD_MODE = 3
 DEFAULT_SPEECH_THRESHOLD = 0.30
 
 
+# End a turn once Whisper has produced no new words for this long. Gigi's own
+# end-of-turn check relies on VAD silence, which room noise keeps resetting
+# (laptop test: most turns still ran the full 12 s after the VAD change).
+# New words arrive about every 2 to 3 s while someone keeps talking (2 s audio
+# buffers plus transcription), so 3 s without new words means they stopped.
+DEFAULT_WORDS_STABLE_SECONDS = 3.0
+
+
+class EndOfTurnWatch:
+    """Ends Gigi's listening once transcribed words stop arriving.
+
+    Wraps ``hearing.transcribe_with_dedup`` for one listen to note when words
+    arrive. A background thread then backdates ``hearing.last_vad_speech_time``
+    once no new words have come for ``stable_seconds``, which makes Gigi's
+    Whisper loop take its normal "silence detected" exit. Everything is
+    restored by ``stop()``.
+    """
+
+    def __init__(self, hearing: Any, stable_seconds: float, clock: Callable[[], float] = time.time) -> None:
+        self.hearing = hearing
+        self.stable_seconds = stable_seconds
+        self.clock = clock
+        self.last_words_at: float | None = None
+        self.triggered = False
+        self._original: Any = None
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> "EndOfTurnWatch":
+        original = getattr(self.hearing, "transcribe_with_dedup", None)
+        if original is None:
+            return self
+        self._original = original
+
+        def wrapped(*args: Any, **kwargs: Any) -> Any:
+            result = original(*args, **kwargs)
+            if isinstance(result, str) and result.strip():
+                self.last_words_at = self.clock()
+            return result
+
+        self.hearing.transcribe_with_dedup = wrapped
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+        return self
+
+    def tick(self) -> bool:
+        """Apply the rule once; True when the turn has been ended."""
+        if self.last_words_at is None:
+            return False
+        if self.clock() - self.last_words_at >= self.stable_seconds:
+            # Old enough for Gigi's check (silence_duration) to pass.
+            self.hearing.last_vad_speech_time = self.clock() - 1000.0
+            self.triggered = True
+            return True
+        return False
+
+    def _run(self) -> None:
+        while not self._stop.is_set():
+            self.tick()
+            self._stop.wait(0.1)
+
+    def stop(self) -> None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1.0)
+        if self._original is not None:
+            try:
+                del self.hearing.transcribe_with_dedup  # back to the class method
+            except AttributeError:
+                self.hearing.transcribe_with_dedup = self._original
+
+
 class _NullLogger:
     """Stands in for Gigi's InteractionLogger so no conversation text is saved."""
 
@@ -180,6 +252,7 @@ class SocialPracticeRunner:
         typed_input: Callable[[str], str] | None = None,
         silence_seconds: float = DEFAULT_SILENCE_SECONDS,
         vad_mode: int = DEFAULT_VAD_MODE,
+        words_stable_seconds: float | None = DEFAULT_WORDS_STABLE_SECONDS,
         speech_threshold: float = DEFAULT_SPEECH_THRESHOLD,
         log_dir: str | Path | None = None,
         verbose: bool = True,
@@ -195,6 +268,7 @@ class SocialPracticeRunner:
         self.typed_input = typed_input
         self.silence_seconds = silence_seconds
         self.vad_mode = vad_mode
+        self.words_stable_seconds = words_stable_seconds
         self.speech_threshold = speech_threshold
         self.log_dir = Path(log_dir) if log_dir else None
         self.verbose = verbose
@@ -334,9 +408,12 @@ class SocialPracticeRunner:
         hearing.texts = []
         # Gigi's listener shows the listening ear itself when it starts.
         started = time.time()
+        watch = EndOfTurnWatch(hearing, self.words_stable_seconds).start() if self.words_stable_seconds else None
         try:
             robot.listen_backchannel(timeout=seconds, show_camera_feed=False)
         finally:
+            if watch is not None:
+                watch.stop()
             if getattr(robot, "face", None) is not None:
                 robot.face.feedback_state = None
         waited = time.time() - started
