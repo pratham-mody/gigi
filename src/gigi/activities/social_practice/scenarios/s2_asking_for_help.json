@@ -21,7 +21,7 @@
           "type": "polite_request",
           "match_any": ["could you", "can you", "would you", "do you know", "please", "excuse me"],
           "say": "Of course! Walk straight ahead and turn left at the student center. The library will be on your right.",
-          "explain": "Starting with 'Excuse me' or 'Could you' is a polite and friendly way to ask for help.",
+          "explain": "Nice and polite! Starting with 'Excuse me' is a good way to ask.",
           "face": "happy",
           "gesture": "sp_explain_direction",
           "next": "check_clear"
@@ -49,7 +49,7 @@
       },
       "max_retries": 2,
       "after_max_retries": {
-        "say": "Here's one way to ask: Could you tell me where the library is? Sure! Walk straight ahead and turn left at the student center.",
+        "say": "That's okay! You could ask: Excuse me, where's the library? It's straight ahead, then left at the student center.",
         "face": "happy",
         "gesture": "sp_explain_direction",
         "next": "check_clear"
@@ -64,7 +64,7 @@
         {
           "type": "asks_repeat",
           "match_any": ["repeat", "repeat that", "again", "sorry", "pardon", "say that again", "slower", "one more time"],
-          "say": "Sure! Asking that is a great idea.",
+          "say": "Good idea to ask!",
           "face": "understanding",
           "gesture": "sp_small_neck_move",
           "next": "repeat_directions"
@@ -73,7 +73,7 @@
           "type": "dont_understand",
           "match_any": ["dont understand", "what do you mean", "confused", "not sure", "dont get it", "no", "not really"],
           "match_none": ["no problem"],
-          "say": "No problem! You can also say 'Could you repeat that, please?'",
+          "say": "That's okay! Next time, you can say: Could you repeat that, please?",
           "face": "understanding",
           "gesture": "sp_small_neck_move",
           "next": "repeat_directions"
@@ -125,7 +125,7 @@
           "match_any": ["left"],
           "match_none": ["right"],
           "say": "Exactly! You've got it.",
-          "explain": "Repeating the key step back is a great way to check you understood the directions.",
+          "explain": "Saying the key step back is a smart way to check you understood.",
           "face": "celebrating",
           "gesture": "sp_celebrate",
           "next": "thanking"

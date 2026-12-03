@@ -14,7 +14,7 @@
           "type": "full_intro",
           "match_any": ["nice to meet you", "nice meeting you", "pleased to meet you", "good to meet you", "great to meet you"],
           "say": "Nice to meet you too! That's a friendly way to introduce yourself.",
-          "explain": "Saying 'Nice to meet you' shows the other person you're happy to meet them.",
+          "explain": "It shows you're happy to meet them.",
           "face": "celebrating",
           "gesture": "sp_celebrate",
           "next": "small_talk"
@@ -24,7 +24,7 @@
           "match_any": [],
           "max_words": 6,
           "match_none": ["what", "sorry", "repeat", "pardon", "again", "huh"],
-          "say": "Nice to meet you! That's a good start. You can also say 'Nice to meet you' back.",
+          "say": "That's a good start. Next time, add: Nice to meet you too!",
           "face": "nod",
           "gesture": null,
           "next": "small_talk"
@@ -114,7 +114,7 @@
           "match_any": ["not much", "nothing much", "not a lot", "not too much", "nothing", "just", "chilling", "heading", "hanging out", "same old", "all good", "hey", "hi", "hello", "whats up"],
           "max_words": 8,
           "say": "Nice! That's a perfect casual answer.",
-          "explain": "'What's up?' is usually an informal way of saying hello. You don't have to explain everything you're doing.",
+          "explain": "'What's up' is just a casual hello. No need to explain your whole day.",
           "face": "celebrating",
           "gesture": "sp_celebrate",
           "next": "pause_intro"
@@ -124,8 +124,8 @@
           "match_any": [],
           "min_words": 9,
           "match_none": ["repeat", "say that again", "dont understand", "what do you mean", "pardon"],
-          "say": "Good try! It's usually just a casual greeting, so a short answer is enough. Something like 'Not much, you?' works great.",
-          "explain": "'What's up?' is an informal way of saying hello.",
+          "say": "Good try! A short answer is enough here. For example: Not much, you?",
+          "explain": "'What's up' is just a casual hello, not a real question.",
           "face": "encouraging",
           "gesture": "sp_shrug",
           "next": "pause_intro"
@@ -144,7 +144,7 @@
       },
       "max_retries": 2,
       "after_max_retries": {
-        "say": "Here's one way to answer: Not much, how about you? Short and casual is perfect. Let's keep going.",
+        "say": "A short answer works best, like: Not much, how about you? Let's keep going.",
         "face": "happy",
         "gesture": null,
         "next": "pause_intro"
@@ -193,7 +193,7 @@
         {
           "type": "dont_know",
           "match_any": ["dont know", "not sure", "nothing really", "not really", "no idea", "im new", "still new"],
-          "say": "That's okay! You can say you're still exploring campus.",
+          "say": "That's okay! You can just say: I'm still exploring campus.",
           "explain": "Saying you're new is a great conversation starter. People often suggest fun things to try.",
           "face": "encouraging",
           "gesture": null,
@@ -204,7 +204,7 @@
           "match_any": [],
           "min_words": 2,
           "match_none": ["what", "sorry", "repeat", "pardon", "dont understand"],
-          "say": "That sounds fun! That's a great thing to bring up in small talk.",
+          "say": "That sounds fun!",
           "explain": "Sharing what you like doing gives the other person something easy to ask about.",
           "face": "happy",
           "gesture": null,
@@ -240,7 +240,7 @@
           "type": "friendly_goodbye",
           "match_any": ["nice meeting you", "nice to meet you", "nice talking", "see you", "bye", "goodbye", "take care", "later", "you too", "have a good", "have a nice", "have a great", "see ya", "thanks", "thank you"],
           "say": "Bye! It was great talking with you.",
-          "explain": "Phrases like 'Nice meeting you' or 'See you around' are a friendly way to close a conversation.",
+          "explain": "'Nice meeting you' and 'See you around' are friendly ways to end a chat.",
           "face": "happy",
           "gesture": "sp_wave_goodbye",
           "next": "END"
@@ -259,7 +259,7 @@
       },
       "max_retries": 2,
       "after_max_retries": {
-        "say": "Here's one way to say goodbye: Nice meeting you too, see you around! Bye for now!",
+        "say": "Here's one way to say goodbye: Nice meeting you too, see you around!",
         "face": "happy",
         "gesture": "sp_wave_goodbye",
         "next": "END"

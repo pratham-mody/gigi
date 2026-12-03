@@ -131,7 +131,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 - [x] **8. Matching check passes:** `python tools/sp_check_matching.py`
   (from Pratham) shows every test case passing. If one fails, change the
   phrases in the scenario (not the test) unless the test was wrong.
-- [ ] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
+- [x] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
   will make it worse. Shorten it.
 - [ ] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
   up", times) by Friday noon so she can add pronunciation fixes.

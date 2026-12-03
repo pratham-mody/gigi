@@ -14,7 +14,7 @@
           "type": "positive_ask_back",
           "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours"],
           "match_none": ["not good", "not great", "not well", "not so good", "tired", "stressed", "awful", "terrible", "bad week", "long week", "long day", "exhausted"],
-          "say": "Going well, thanks for asking! Asking back keeps a chat friendly. I was thinking about doing something fun this weekend.",
+          "say": "Going well, thanks for asking! I was thinking about doing something fun this weekend.",
           "face": "celebrating",
           "gesture": "sp_celebrate",
           "next": "suggest"
@@ -76,7 +76,7 @@
           "match_any": ["cant", "cannot", "busy", "sorry", "no thanks", "not this", "no", "dont think"],
           "match_none": ["no problem"],
           "say": "No problem! It's okay to say no.",
-          "explain": "A short, friendly 'Sorry, I can't this weekend' is a polite way to decline.",
+          "explain": "A polite way to say no is: Sorry, I can't this weekend.",
           "face": "understanding",
           "gesture": "sp_small_neck_move",
           "next": "closing_soft"
@@ -146,7 +146,7 @@
         }
       ],
       "fallback": {
-        "say": "That's okay! You can say 'Yes, I'm free!' or name another day, like 'How about Sunday?'",
+        "say": "That's okay! You could say: Yes, I'm free! Or: How about Sunday?",
         "face": "encouraging",
         "gesture": "sp_shrug",
         "next": "RETRY"
@@ -192,7 +192,7 @@
         }
       ],
       "fallback": {
-        "say": "That's okay! You can say 'That works for me!' or suggest another time, like '3 PM.'",
+        "say": "That's okay! You could say: That works for me! Or pick a time, like 3 PM.",
         "face": "encouraging",
         "gesture": "sp_shrug",
         "next": "RETRY"
@@ -219,7 +219,7 @@
         {
           "type": "has_time",
           "match_any": ["pm", "am", "oclock", "noon", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-          "say": "Exactly! {day} at {time} at the campus coffee shop. See you there!",
+          "say": "Exactly! {day} at {time} at the campus coffee shop.",
           "say_without_slot": "Exactly! That's our plan. See you at the campus coffee shop!",
           "explain": "Repeating the time and place helps make sure everyone understands the plan.",
           "face": "celebrating",
@@ -248,7 +248,7 @@
       },
       "max_retries": 2,
       "after_max_retries": {
-        "say": "No problem! Saying the day and time back, like 'Saturday at 2 PM', helps confirm the plan.",
+        "say": "No problem! Saying the day and time back helps confirm the plan.",
         "face": "happy",
         "gesture": null,
         "next": "closing"
@@ -263,7 +263,7 @@
         {
           "type": "goodbye",
           "match_any": ["see you", "see ya", "bye", "goodbye", "later", "sounds good", "looking forward", "me too", "you too", "take care"],
-          "say": "Bye! See you there!",
+          "say": "Bye! Have a great day!",
           "explain": "A friendly 'See you!' is a natural way to end a conversation.",
           "face": "happy",
           "gesture": "sp_wave_goodbye",
@@ -290,7 +290,7 @@
       }
     },
     "closing_soft": {
-      "say": "Sounds good! Let's catch up another time. See you later!",
+      "say": "Maybe next time, then! See you later!",
       "face": "happy",
       "gesture": "sp_wave_goodbye",
       "listen": false,
