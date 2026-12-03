@@ -164,7 +164,7 @@ you never call the motors yourself.
   (`team/reference/scenario_design.md`, "Reusable nonverbal behavior library")
   and make sure each gesture matches its description. Re-run the test and the
   previewer.
-- [ ] **6. Pull request** into `main` by 6 pm.
+- [x] **6. Pull request** into `main` by 6 pm.
 
 ### Saturday and Sunday (group robot session)
 
