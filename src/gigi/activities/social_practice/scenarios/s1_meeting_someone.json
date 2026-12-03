@@ -57,9 +57,8 @@
       "answers": [
         {
           "type": "positive_ask_back",
-          "match_any": ["good", "great", "fine", "well", "not bad", "not too bad", "pretty good", "okay", "alright", "awesome", "nice"],
-          "match_all": ["you"],
-          "match_none": ["not good", "not great", "not well", "not so good", "not fine", "tired", "stressed", "awful", "terrible", "bad day", "long day", "exhausted", "thank you"],
+          "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours"],
+          "match_none": ["not good", "not great", "not well", "not so good", "not fine", "tired", "stressed", "awful", "terrible", "bad day", "long day", "exhausted"],
           "say": "I'm glad! My day is going well too, thanks for asking.",
           "explain": "Asking a question back, like 'How about you?', keeps a casual conversation going.",
           "face": "celebrating",
@@ -213,7 +212,7 @@
         }
       ],
       "fallback": {
-        "say": "That's okay! You can name anything you enjoy, like 'I like going to the gym.'",
+        "say": "That's okay! Try a full sentence, like 'I like going to the gym.'",
         "face": "encouraging",
         "gesture": "sp_shrug",
         "next": "RETRY"

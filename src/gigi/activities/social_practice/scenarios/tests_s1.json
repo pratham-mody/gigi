@@ -10,6 +10,8 @@
   {"step": "small_talk", "student_says": "pretty good how about you", "expect_type": "positive_ask_back"},
   {"step": "small_talk", "student_says": "its going well and you", "expect_type": "positive_ask_back"},
   {"step": "small_talk", "student_says": "not bad how about you", "expect_type": "positive_ask_back"},
+  {"step": "small_talk", "student_says": "pretty good how about yours", "expect_type": "positive_ask_back"},
+  {"step": "small_talk", "student_says": "good you", "expect_type": "positive"},
   {"step": "small_talk", "student_says": "pretty good", "expect_type": "positive"},
   {"step": "small_talk", "student_says": "not bad", "expect_type": "positive"},
   {"step": "small_talk", "student_says": "good thank you", "expect_type": "positive"},
