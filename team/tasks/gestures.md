@@ -100,7 +100,7 @@ you never call the motors yourself.
   Add a short comment above each gesture saying when it is used (copy the
   meaning from the contract).
 
-- [ ] **2. Unit test** `tests/test_sp_gestures.py`
+- [x] **2. Unit test** `tests/test_sp_gestures.py`
 
   `unittest.TestCase` that loads `sp_gestures.py` **by file path** with
   `importlib.util.spec_from_file_location` (never `import gigi...`), and checks:
