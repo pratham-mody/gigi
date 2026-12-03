@@ -5,7 +5,7 @@
   "start_step": "week_check",
   "steps": {
     "week_check": {
-      "say": "Imagine you've gotten to know a classmate, and you want to spend some time together outside class. Hey! How's your week going?",
+      "say": "Let's pretend we're classmates making weekend plans. Hey! How's your week going?",
       "face": "happy",
       "gesture": "sp_turn_to_student",
       "listen": true,
@@ -65,11 +65,10 @@
         {
           "type": "maybe",
           "match_any": ["maybe", "not sure", "possibly", "might", "perhaps", "another time"],
-          "say": "No worries! We can always try another day.",
-          "explain": "Saying 'maybe' is fine. You can also suggest a different day that works for you.",
+          "say": "No worries! Saying 'maybe' is totally fine.",
           "face": "understanding",
           "gesture": "sp_small_neck_move",
-          "next": "closing_soft"
+          "next": "another_day"
         },
         {
           "type": "decline",
@@ -287,6 +286,49 @@
         "face": "happy",
         "gesture": "sp_wave_goodbye",
         "next": "END"
+      }
+    },
+    "another_day": {
+      "say": "Want to try another day?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "agrees_later",
+          "match_any": ["sure", "yes", "yeah", "okay", "ok", "maybe", "next week", "another day", "sounds good", "of course", "definitely", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow", "weekend"],
+          "match_none": ["not", "cant", "cannot", "busy", "dont"],
+          "say": "Sounds good! Suggesting another day keeps plans friendly.",
+          "face": "happy",
+          "gesture": null,
+          "next": "closing_soft"
+        },
+        {
+          "type": "not_now",
+          "match_any": ["no", "nope", "not really", "no thanks", "not sure", "cant", "cannot", "busy", "dont think", "im good", "im okay"],
+          "say": "No problem!",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "closing_soft"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You could say: Sure, maybe next week! Or: No thanks.",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can just say yes or no.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 1,
+      "after_max_retries": {
+        "say": "That's okay! Saying 'maybe next week' is a friendly way to keep plans open.",
+        "face": "happy",
+        "gesture": null,
+        "next": "closing_soft"
       }
     },
     "closing_soft": {

@@ -5,7 +5,7 @@
   "start_step": "set_scene",
   "steps": {
     "set_scene": {
-      "say": "Imagine you're on campus and you're trying to find the library. You see someone nearby. I'll be that person!",
+      "say": "Let's pretend you're on campus, looking for the library. I'll be someone nearby!",
       "face": "happy",
       "gesture": "sp_turn_to_student",
       "listen": false,
@@ -30,7 +30,7 @@
           "type": "direct_question",
           "match_any": ["where is", "wheres", "library", "how do i get", "where", "looking for", "find", "lost", "help me", "need help"],
           "say": "Of course! Walk straight ahead and turn left at the student center. The library will be on your right.",
-          "explain": "By the way, that works! You could also say 'Could you tell me where the library is?'",
+          "explain": "That works! A more polite way is: Could you tell me where it is?",
           "face": "happy",
           "gesture": "sp_explain_direction",
           "next": "check_clear"
@@ -107,7 +107,7 @@
       }
     },
     "repeat_directions": {
-      "say": "Of course! No problem. Walk straight ahead, then turn left at the student center.",
+      "say": "Here it is again: walk straight ahead, then turn left at the student center.",
       "explain": "It's always okay to ask someone to repeat instead of pretending to understand.",
       "face": "understanding",
       "gesture": "sp_explain_direction",

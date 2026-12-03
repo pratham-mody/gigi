@@ -19,6 +19,14 @@
   {"step": "suggest", "student_says": "what kind of coffee", "expect_type": "FALLBACK"},
   {"step": "suggest", "student_says": "shure sounds fun", "expect_type": "accept"},
 
+  {"step": "another_day", "student_says": "sure maybe next week", "expect_type": "agrees_later"},
+  {"step": "another_day", "student_says": "yeah how about monday", "expect_type": "agrees_later"},
+  {"step": "another_day", "student_says": "yes no problem", "expect_type": "agrees_later"},
+  {"step": "another_day", "student_says": "no thanks", "expect_type": "not_now"},
+  {"step": "another_day", "student_says": "not really im busy", "expect_type": "not_now"},
+  {"step": "another_day", "student_says": "what", "expect_type": "FALLBACK"},
+  {"step": "another_day", "student_says": "shure next weak", "expect_type": "agrees_later"},
+
   {"step": "ask_day", "student_says": "yes im free", "expect_type": "yes_free"},
   {"step": "ask_day", "student_says": "saturday works", "expect_type": "yes_free"},
   {"step": "ask_day", "student_says": "how about sunday", "expect_type": "other_day"},

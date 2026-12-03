@@ -151,7 +151,7 @@
       }
     },
     "pause_intro": {
-      "say": "Sometimes conversations have little pauses. That's completely normal! You can ask a simple question to keep things going.",
+      "say": "Little pauses in a conversation are totally normal! A simple question can keep things going.",
       "face": "thinking",
       "gesture": "sp_thinking_look",
       "listen": false,
