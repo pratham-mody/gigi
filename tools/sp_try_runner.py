@@ -115,7 +115,10 @@ def build_robot():
             f"Gigi is not installed in this Python ({exc}). From the repository root run:\n"
             "    pip install -e ."
         )
-    return GigiRobot(character_name="fuzzy", wakeup=True, activity="Social_Practice", full_screen=False)
+    import sp_runner
+
+    return GigiRobot(character_name=sp_runner.choose_face_character(), wakeup=True,
+                     activity="Social_Practice", full_screen=False)
 
 
 def mic_check(runner, tries: int = 3) -> None:
@@ -158,6 +161,7 @@ def main(argv: list[str]) -> int:
     robot = build_robot()
     runner = sp_runner.SocialPracticeRunner(
         robot,
+        face_character=getattr(getattr(robot, "face", None), "character", {}).get("name", "fuzzy"),
         operator=sp_runner.OperatorConsole().start() if not args.typed else None,
         typed_input=input if args.typed else None,
         silence_seconds=args.silence,

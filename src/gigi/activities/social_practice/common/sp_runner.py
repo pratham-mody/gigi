@@ -89,6 +89,79 @@ DEFAULT_EXPRESSIONS: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+# --- Face character ---------------------------------------------------------
+# Sprites each face character provides (mirrors CHARACTERS in
+# gigi/expression/face_definitions.py). "flat" is the team's non-humanoid
+# robot face (Assets/face/flat/); "fuzzy" is Gigi's default and the fallback.
+FACE_SPRITES: dict[str, dict[str, dict[str, list[str]]]] = {
+    "fuzzy": {
+        "Eyes": {"idle": ["1"], "blink": [str(i) for i in range(1, 8)],
+                 "look_right": ["10", "11"], "look_left": ["12", "13"],
+                 "look_down": ["15"], "look_up": ["14"]},
+        "Mouth": {"idle": ["1"], "talk": ["1", "2", "3", "4"], "smile": ["8", "9"]},
+        "Nose": {"idle": ["1"]},
+    },
+}
+FACE_SPRITES["flat"] = {
+    "Eyes": dict(FACE_SPRITES["fuzzy"]["Eyes"], happy=["16"], confused=["17"]),
+    "Mouth": dict(FACE_SPRITES["fuzzy"]["Mouth"], frown=["10"]),
+    "Nose": {"idle": ["1"]},
+}
+PREFERRED_FACE = "flat"
+FALLBACK_FACE = "fuzzy"
+
+
+def face_files(character: str, assets_dir: Path) -> list[Path]:
+    """Every sprite file Gigi's face engine loads for ``character``."""
+    root = assets_dir / "face" / character
+    return [
+        root / part / f"{animation}_slice_{frame}.png"
+        for part, animations in FACE_SPRITES[character].items()
+        for animation, frames in animations.items()
+        for frame in frames
+    ]
+
+
+def choose_face_character(assets_dir: Path | None = None, preferred: str = PREFERRED_FACE) -> str:
+    """Use the flat face only if every one of its sprites exists.
+
+    Gigi's face engine loads all sprites of a character at startup and fails
+    on a missing file, so a half-drawn face must never be selected.
+    """
+    if assets_dir is None:
+        assets_dir = Path(__file__).resolve().parents[5] / "Assets"
+    if preferred in FACE_SPRITES:
+        missing = [p for p in face_files(preferred, assets_dir) if not p.exists()]
+        if not missing:
+            return preferred
+        print(f"[SocialPractice] Face '{preferred}' incomplete ({len(missing)} sprites missing, "
+              f"e.g. {missing[0].relative_to(assets_dir)}); using '{FALLBACK_FACE}'.")
+    return FALLBACK_FACE
+
+
+def fit_expressions(expressions: dict[str, Any], character: str) -> dict[str, Any]:
+    """Replace frames that use sprites the character lacks with a neutral frame.
+
+    Keeps the activity running if, for example, the flat-only "happy" eyes are
+    used while the fuzzy fallback face is active.
+    """
+    sprites = FACE_SPRITES.get(character, FACE_SPRITES[FALLBACK_FACE])
+    fitted: dict[str, Any] = {}
+    for name, frames in expressions.items():
+        new_frames = []
+        for frame in frames:
+            eyes, mouth = frame["eyes"], frame["mouth"]
+            ok_eyes = str(eyes[1]) in sprites["Eyes"].get(eyes[0], [])
+            ok_mouth = str(mouth[1]) in sprites["Mouth"].get(mouth[0], [])
+            new_frames.append({
+                "eyes": list(eyes) if ok_eyes else ["idle", "1"],
+                "mouth": list(mouth) if ok_mouth else ["idle", "1"],
+                "seconds": frame["seconds"],
+            })
+        fitted[name] = new_frames
+    return fitted
+
+
 TEAM_EXPRESSIONS: dict[str, Any] = _optional_attr("sp_expressions", "EXPRESSIONS", {})
 TEAM_GESTURES: dict[str, Any] = _optional_attr("sp_gestures", "SP_GESTURES", {})
 TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_FIXES", {})
@@ -248,6 +321,7 @@ class SocialPracticeRunner:
         self,
         robot: Any,
         expressions: dict[str, Any] | None = None,
+        face_character: str = FALLBACK_FACE,
         gestures: dict[str, Any] | None = None,
         pronunciation: dict[str, str] | None = None,
         gesture_registry: dict[str, Any] | None = None,
@@ -263,7 +337,8 @@ class SocialPracticeRunner:
         self.robot = robot
         merged = dict(DEFAULT_EXPRESSIONS)
         merged.update(TEAM_EXPRESSIONS if expressions is None else expressions)
-        self.expressions = merged
+        self.face_character = face_character
+        self.expressions = fit_expressions(merged, face_character)
         self.gestures = dict(TEAM_GESTURES if gestures is None else gestures)
         self.pronunciation = dict(TEAM_PRONUNCIATION if pronunciation is None else pronunciation)
         self.gesture_registry = gesture_registry

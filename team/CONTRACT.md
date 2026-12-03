@@ -31,6 +31,8 @@ All new code lives in one folder:
 | `tests/test_sp_scenarios.py` | Khushi | Runs the validator as a unit test. |
 | `src/gigi/activities/social_practice/common/sp_expressions.py` | Ishika | Face expressions (data only). |
 | `src/gigi/activities/social_practice/common/sp_voice.py` | Ishika | Pronunciation fixes and voice settings (data only). |
+| `tools/sp_draw_flat_face.py`, `Assets/face/flat/` | Ishika | Draws and stores the flat robot face sprites (see `team/tasks/face-voice-flat.md`). |
+| `src/gigi/expression/face_definitions.py` (`"flat"` entry only) | Pratham | Registers the flat face with Gigi's face engine. |
 | `tools/sp_preview_faces.py` | Ishika | Renders every expression to a GIF on a laptop. |
 | `tests/test_sp_expressions.py` | Ishika | Checks the expression data. |
 | `src/gigi/activities/social_practice/common/sp_gestures.py` | Varuna | Servo gestures (data only). |
@@ -87,8 +89,12 @@ EXPRESSIONS = {
 - Each expression is a list of 1 to 8 frames, shown in order.
 - Each frame has exactly the keys `eyes`, `mouth`, `seconds`.
 - `eyes` and `mouth` are `[animation_name, frame_number_as_string]` and must be
-  one of the allowed sprites below (these are the only images that exist for
-  the `fuzzy` face Gigi uses).
+  one of the allowed sprites below.
+- **Which face:** Social Practice uses the team's **flat** robot face
+  (`Assets/face/flat/`, dark screen with cyan shapes) when all its sprites
+  exist, otherwise Gigi's default **fuzzy** face. Frame numbers are the same
+  for both; the flat face adds the sprites marked "flat only". If a frame uses
+  a sprite the active face lacks, the runner shows a neutral frame instead.
 - `seconds` is a number from 0.1 to 3.0.
 - After the last frame, the face stays on the last frame.
 
@@ -102,6 +108,8 @@ Allowed `eyes` values:
 | `look_left` | `12`, `13` | looking to the other side |
 | `look_up` | `14` | looking up |
 | `look_down` | `15` | looking down |
+| `happy` | `16` | flat only: ^ ^ happy eyes |
+| `confused` | `17` | flat only: one small eye with a slanted brow |
 
 Allowed `mouth` values:
 
@@ -110,6 +118,7 @@ Allowed `mouth` values:
 | `idle` | `1` | closed, neutral |
 | `smile` | `8`, `9` | `8` small smile, `9` big smile |
 | `talk` | `1` to `4` | open mouth shapes (avoid; used by lip sync) |
+| `frown` | `10` | flat only: small frown |
 
 ---
 

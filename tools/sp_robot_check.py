@@ -79,9 +79,10 @@ def scenario_lines(only: str | None) -> list[tuple[str, str]]:
 def build_runner(windowed: bool) -> Any:
     from gigi.core.robot import GigiRobot
 
-    robot = GigiRobot(character_name="fuzzy", wakeup=True, activity="Social_Practice",
+    face_character = sp_runner.choose_face_character()
+    robot = GigiRobot(character_name=face_character, wakeup=True, activity="Social_Practice",
                       full_screen=not windowed)
-    runner = sp_runner.SocialPracticeRunner(robot)
+    runner = sp_runner.SocialPracticeRunner(robot, face_character=face_character)
     runner.prepare_robot()
     return runner
 

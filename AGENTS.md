@@ -21,7 +21,7 @@ Then open and follow **exactly** the matching task file:
 |---|---|---|
 | `core` | `team/tasks/core.md` | Pratham |
 | `scenarios` | `team/tasks/scenarios.md` | Khushi |
-| `face-voice` | `team/tasks/face-voice.md` | Ishika |
+| `face-voice` | `team/tasks/face-voice.md`, then `team/tasks/face-voice-flat.md` | Ishika |
 | `gestures` | `team/tasks/gestures.md` | Varuna |
 
 If the branch is `main` or something else, STOP and ask the user which of the

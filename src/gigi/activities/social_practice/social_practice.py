@@ -81,10 +81,10 @@ def load_scenarios(only: str | None = None, folder: Path = SCENARIO_DIR) -> dict
     return scenarios
 
 
-def build_robot(windowed: bool):
+def build_robot(windowed: bool, face_character: str):
     from gigi.core.robot import GigiRobot
 
-    return GigiRobot(character_name="fuzzy", wakeup=True, activity="Social_Practice",
+    return GigiRobot(character_name=face_character, wakeup=True, activity="Social_Practice",
                      full_screen=not windowed)
 
 
@@ -114,10 +114,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     use_sensor = not args.no_proximity and wake_mode in ("auto", "proximity")
     proximity = sp_proximity.Proximity(enabled=use_sensor) if use_sensor else None
 
-    robot = build_robot(args.windowed)
+    face_character = sp_runner.choose_face_character()
+    print(f"[SocialPractice] Face: {face_character}")
+    robot = build_robot(args.windowed, face_character)
     operator = None if args.typed else sp_runner.OperatorConsole().start()
     runner = sp_runner.SocialPracticeRunner(
         robot,
+        face_character=face_character,
         operator=operator,
         typed_input=input if args.typed else None,
         silence_seconds=args.silence,

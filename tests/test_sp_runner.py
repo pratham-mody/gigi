@@ -110,6 +110,46 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(set(sp_runner.DEFAULT_EXPRESSIONS), names)
 
 
+class FaceCharacterTests(unittest.TestCase):
+    def test_flat_only_when_every_sprite_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = Path(tmp)
+            files = sp_runner.face_files("flat", assets)
+            for path in files[:-1]:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"png")
+            self.assertEqual(sp_runner.choose_face_character(assets), "fuzzy")
+            files[-1].parent.mkdir(parents=True, exist_ok=True)
+            files[-1].write_bytes(b"png")
+            self.assertEqual(sp_runner.choose_face_character(assets), "flat")
+
+    def test_fit_expressions_replaces_unknown_sprites(self):
+        expressions = {"happy": [{"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 1.0}]}
+        on_fuzzy = sp_runner.fit_expressions(expressions, "fuzzy")
+        self.assertEqual(on_fuzzy["happy"][0]["eyes"], ["idle", "1"])
+        self.assertEqual(on_fuzzy["happy"][0]["mouth"], ["smile", "8"])
+        on_flat = sp_runner.fit_expressions(expressions, "flat")
+        self.assertEqual(on_flat["happy"][0]["eyes"], ["happy", "16"])
+
+    def test_sprite_lists_match_gigi_face_definitions(self):
+        import ast
+        source = (COMMON_DIR.parents[2] / "expression" / "face_definitions.py").read_text()
+        tree = ast.parse(source)
+        characters = None
+        for node in tree.body:
+            if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", "") == "CHARACTERS":
+                characters = node.value
+        self.assertIsNotNone(characters)
+        safe = {"list": list, "range": range}
+        defs = eval(compile(ast.Expression(characters), "face_definitions", "eval"), safe)  # noqa: S307
+        for name in ("fuzzy", "flat"):
+            expected = {
+                part: {anim: [str(f) for f in frames] for anim, frames in seq}
+                for part, seq in defs[name]["part_sequence"].items()
+            }
+            self.assertEqual(expected, sp_runner.FACE_SPRITES[name], name)
+
+
 class EndOfTurnWatchTests(unittest.TestCase):
     def test_ends_turn_after_words_stop(self):
         class Hearing:
