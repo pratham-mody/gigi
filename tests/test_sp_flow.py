@@ -133,6 +133,18 @@ class FlowTests(unittest.TestCase):
         self.flow.on_reply("sorry what is Maria")  # fallback (match_none: what/sorry)
         self.assertNotIn("name", self.flow.slots)
 
+    def test_retry_answer_is_limited(self):
+        # Reported by Khushi: a matched answer with next RETRY used to reset the
+        # retry counter, so repeating the wrong answer looped forever.
+        self.flow.start()
+        self.flow.on_reply("Alex")
+        actions = self.flow.on_reply("never")        # retry 1 of max 1
+        self.assertEqual(self.flow.current, "plan")
+        self.assertEqual(kinds(actions)[-1], "listen")
+        actions = self.flow.on_reply("never")        # over the limit
+        self.assertEqual(texts(actions), ["Hmm, try again.", "Like 2 PM. Bye!"])
+        self.assertEqual(actions[-1].kind, "end")
+
     def test_operator_overrides(self):
         self.flow.start()
         actions = self.flow.force_first_answer()

@@ -228,9 +228,19 @@ class ScenarioFlow:
 
     def _react(self, obj: dict[str, Any], matched_type: str | None) -> list[Action]:
         step_id = self.current
-        self.retries[step_id] = 0
         self.silences[step_id] = 0
         actions = self._say_block(obj, step_id, matched_type=matched_type)
+        if obj["next"] == RETRY:
+            # A matched answer that asks to try again (e.g. a wrong direction)
+            # counts as a retry, so it cannot loop forever.
+            self.retries[step_id] = self.retries.get(step_id, 0) + 1
+            step = self.steps[step_id]
+            if self.retries[step_id] > int(step.get("max_retries", 2)):
+                after = step["after_max_retries"]
+                self.retries[step_id] = 0
+                return actions + self._say_block(after, step_id, matched_type="AFTER_MAX_RETRIES") + self._goto(after["next"])
+            return actions + self._goto(RETRY)
+        self.retries[step_id] = 0
         return actions + self._goto(obj["next"])
 
     def _miss(self) -> list[Action]:

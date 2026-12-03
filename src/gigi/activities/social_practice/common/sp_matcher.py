@@ -66,6 +66,8 @@ def normalize(text: str | None) -> str:
     cleaned = re.sub(r"\bforty five\b", "fortyfive", cleaned)
     # "2pm" -> "2 pm" so time phrases match consistently.
     cleaned = re.sub(r"\b(\d{1,2})(am|pm)\b", r"\1 \2", cleaned)
+    # Whisper sometimes writes "5p" / "5 p" for "5 pm" (laptop test).
+    cleaned = re.sub(r"\b(\d{1,2}) ?([ap])\b", r"\1 \2m", cleaned)
     words = [_NUMBER_WORDS.get(word, word) for word in cleaned.split(" ")]
     return " ".join(words)
 

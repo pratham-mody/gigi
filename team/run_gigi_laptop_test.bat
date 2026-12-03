@@ -40,11 +40,22 @@ echo [2/4] Environment already exists, adding any missing packages...
 
 :run
 echo.
-echo [4/4] Starting the test. A face window opens; Gigi will talk to you.
-echo Answer out loud like a student. Stay silent once to test the "no rush" line.
+echo [4/4] Choose a test:
+echo   1 = short demo (2 questions, checks voice, face and listening)
+echo   2 = full session (Gigi sleeps; say "Hi Gigi" or press Enter to wake it,
+echo       pick a scenario, then say "no" at the end to finish)
+set "CHOICE=1"
+set /p CHOICE="Type 1 or 2 and press Enter: "
+echo.
+echo A face window opens; Gigi will talk to you. Answer out loud like a student.
+echo Stay silent once to test the "no rush" line.
 echo.
 if not exist "%ROOT%\results" mkdir "%ROOT%\results"
-"%ROOT%\.venv\Scripts\python.exe" tools\sp_try_runner.py --log "%ROOT%\results"
+if "%CHOICE%"=="2" (
+  "%ROOT%\.venv\Scripts\python.exe" src\gigi\activities\social_practice\social_practice.py --windowed --sessions 1 --log "%ROOT%\results"
+) else (
+  "%ROOT%\.venv\Scripts\python.exe" tools\sp_try_runner.py --log "%ROOT%\results"
+)
 echo.
 echo Done. Send Pratham's Claude the newest file in %ROOT%\results
 echo and say what you saw and heard.

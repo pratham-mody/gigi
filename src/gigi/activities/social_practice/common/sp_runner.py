@@ -89,6 +89,79 @@ DEFAULT_EXPRESSIONS: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+# --- Face character ---------------------------------------------------------
+# Sprites each face character provides (mirrors CHARACTERS in
+# gigi/expression/face_definitions.py). "flat" is the team's non-humanoid
+# robot face (Assets/face/flat/); "fuzzy" is Gigi's default and the fallback.
+FACE_SPRITES: dict[str, dict[str, dict[str, list[str]]]] = {
+    "fuzzy": {
+        "Eyes": {"idle": ["1"], "blink": [str(i) for i in range(1, 8)],
+                 "look_right": ["10", "11"], "look_left": ["12", "13"],
+                 "look_down": ["15"], "look_up": ["14"]},
+        "Mouth": {"idle": ["1"], "talk": ["1", "2", "3", "4"], "smile": ["8", "9"]},
+        "Nose": {"idle": ["1"]},
+    },
+}
+FACE_SPRITES["flat"] = {
+    "Eyes": dict(FACE_SPRITES["fuzzy"]["Eyes"], happy=["16"], confused=["17"]),
+    "Mouth": dict(FACE_SPRITES["fuzzy"]["Mouth"], frown=["10"]),
+    "Nose": {"idle": ["1"]},
+}
+PREFERRED_FACE = "flat"
+FALLBACK_FACE = "fuzzy"
+
+
+def face_files(character: str, assets_dir: Path) -> list[Path]:
+    """Every sprite file Gigi's face engine loads for ``character``."""
+    root = assets_dir / "face" / character
+    return [
+        root / part / f"{animation}_slice_{frame}.png"
+        for part, animations in FACE_SPRITES[character].items()
+        for animation, frames in animations.items()
+        for frame in frames
+    ]
+
+
+def choose_face_character(assets_dir: Path | None = None, preferred: str = PREFERRED_FACE) -> str:
+    """Use the flat face only if every one of its sprites exists.
+
+    Gigi's face engine loads all sprites of a character at startup and fails
+    on a missing file, so a half-drawn face must never be selected.
+    """
+    if assets_dir is None:
+        assets_dir = Path(__file__).resolve().parents[5] / "Assets"
+    if preferred in FACE_SPRITES:
+        missing = [p for p in face_files(preferred, assets_dir) if not p.exists()]
+        if not missing:
+            return preferred
+        print(f"[SocialPractice] Face '{preferred}' incomplete ({len(missing)} sprites missing, "
+              f"e.g. {missing[0].relative_to(assets_dir)}); using '{FALLBACK_FACE}'.")
+    return FALLBACK_FACE
+
+
+def fit_expressions(expressions: dict[str, Any], character: str) -> dict[str, Any]:
+    """Replace frames that use sprites the character lacks with a neutral frame.
+
+    Keeps the activity running if, for example, the flat-only "happy" eyes are
+    used while the fuzzy fallback face is active.
+    """
+    sprites = FACE_SPRITES.get(character, FACE_SPRITES[FALLBACK_FACE])
+    fitted: dict[str, Any] = {}
+    for name, frames in expressions.items():
+        new_frames = []
+        for frame in frames:
+            eyes, mouth = frame["eyes"], frame["mouth"]
+            ok_eyes = str(eyes[1]) in sprites["Eyes"].get(eyes[0], [])
+            ok_mouth = str(mouth[1]) in sprites["Mouth"].get(mouth[0], [])
+            new_frames.append({
+                "eyes": list(eyes) if ok_eyes else ["idle", "1"],
+                "mouth": list(mouth) if ok_mouth else ["idle", "1"],
+                "seconds": frame["seconds"],
+            })
+        fitted[name] = new_frames
+    return fitted
+
+
 TEAM_EXPRESSIONS: dict[str, Any] = _optional_attr("sp_expressions", "EXPRESSIONS", {})
 TEAM_GESTURES: dict[str, Any] = _optional_attr("sp_gestures", "SP_GESTURES", {})
 TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_FIXES", {})
@@ -99,6 +172,90 @@ TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_F
 # below ~2 s therefore stops listening mid-sentence (seen in the laptop test
 # with 1.5 s). 3.0 s leaves room for that; Gigi's own default is 3.5 s.
 DEFAULT_SILENCE_SECONDS = 3.0
+
+
+# Gigi's VAD counts an audio chunk as speech when 10% of its frames look like
+# speech (webrtcvad mode 2). In the laptop test, room noise passed that test,
+# so the listener never saw 3 s of "silence" and every turn ran to the full
+# 12 s, and Whisper turned noise into phrases like "Thank you for watching".
+# Stricter defaults: the most aggressive VAD mode, and 15% speech frames.
+# 30% was tried first, but a short word ("hi", "yes", "left") fills only about
+# 20% of a 2 s chunk, so Gigi never heard "Hi Gigi" while asleep. Long noisy
+# turns are now ended by EndOfTurnWatch instead of a high threshold.
+DEFAULT_VAD_MODE = 3
+DEFAULT_SPEECH_THRESHOLD = 0.15
+
+
+# End a turn once Whisper has produced no new words for this long. Gigi's own
+# end-of-turn check relies on VAD silence, which room noise keeps resetting
+# (laptop test: most turns still ran the full 12 s after the VAD change).
+# New words arrive about every 2 to 3 s while someone keeps talking (2 s audio
+# buffers plus transcription), so 3 s without new words means they stopped.
+DEFAULT_WORDS_STABLE_SECONDS = 3.0
+
+
+class EndOfTurnWatch:
+    """Ends Gigi's listening once transcribed words stop arriving.
+
+    Wraps ``hearing.transcribe_with_dedup`` for one listen to note when words
+    arrive. A background thread then backdates ``hearing.last_vad_speech_time``
+    once no new words have come for ``stable_seconds``, which makes Gigi's
+    Whisper loop take its normal "silence detected" exit. Everything is
+    restored by ``stop()``.
+    """
+
+    def __init__(self, hearing: Any, stable_seconds: float, clock: Callable[[], float] = time.time) -> None:
+        self.hearing = hearing
+        self.stable_seconds = stable_seconds
+        self.clock = clock
+        self.last_words_at: float | None = None
+        self.triggered = False
+        self._original: Any = None
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> "EndOfTurnWatch":
+        original = getattr(self.hearing, "transcribe_with_dedup", None)
+        if original is None:
+            return self
+        self._original = original
+
+        def wrapped(*args: Any, **kwargs: Any) -> Any:
+            result = original(*args, **kwargs)
+            if isinstance(result, str) and result.strip():
+                self.last_words_at = self.clock()
+            return result
+
+        self.hearing.transcribe_with_dedup = wrapped
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+        return self
+
+    def tick(self) -> bool:
+        """Apply the rule once; True when the turn has been ended."""
+        if self.last_words_at is None:
+            return False
+        if self.clock() - self.last_words_at >= self.stable_seconds:
+            # Old enough for Gigi's check (silence_duration) to pass.
+            self.hearing.last_vad_speech_time = self.clock() - 1000.0
+            self.triggered = True
+            return True
+        return False
+
+    def _run(self) -> None:
+        while not self._stop.is_set():
+            self.tick()
+            self._stop.wait(0.1)
+
+    def stop(self) -> None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1.0)
+        if self._original is not None:
+            try:
+                del self.hearing.transcribe_with_dedup  # back to the class method
+            except AttributeError:
+                self.hearing.transcribe_with_dedup = self._original
 
 
 class _NullLogger:
@@ -126,8 +283,9 @@ class OperatorConsole:
     """Reads one-letter override commands from the terminal in the background.
 
     ``n`` = treat the reply as the first answer type, ``f`` = fallback,
-    ``s`` = skip the step, ``q`` = quit. Commands are applied after the
-    current listening window ends. Say out loud if you use one in the demo.
+    ``s`` = skip the step, ``q`` = quit, and a plain Enter = wake Gigi while
+    it is asleep. Commands are applied after the current listening window
+    ends. Say out loud if you use one in the demo.
     """
 
     COMMANDS = {"n": "first", "f": "fallback", "s": "skip", "q": "quit"}
@@ -139,12 +297,13 @@ class OperatorConsole:
 
     def start(self) -> "OperatorConsole":
         self._thread.start()
-        print("[Operator] Overrides: n = first answer, f = fallback, s = skip step, q = quit (then Enter)")
+        print("[Operator] Enter = wake Gigi | n = first answer, f = fallback, s = skip step, q = quit (then Enter)")
         return self
 
     def _read(self) -> None:
         for line in self._stream:
-            command = self.COMMANDS.get(line.strip().lower()[:1])
+            text = line.strip().lower()
+            command = "wake" if not text else self.COMMANDS.get(text[:1])
             if command:
                 self._queue.put(command)
 
@@ -162,25 +321,33 @@ class SocialPracticeRunner:
         self,
         robot: Any,
         expressions: dict[str, Any] | None = None,
+        face_character: str = FALLBACK_FACE,
         gestures: dict[str, Any] | None = None,
         pronunciation: dict[str, str] | None = None,
         gesture_registry: dict[str, Any] | None = None,
         operator: OperatorConsole | None = None,
         typed_input: Callable[[str], str] | None = None,
         silence_seconds: float = DEFAULT_SILENCE_SECONDS,
+        vad_mode: int = DEFAULT_VAD_MODE,
+        words_stable_seconds: float | None = DEFAULT_WORDS_STABLE_SECONDS,
+        speech_threshold: float = DEFAULT_SPEECH_THRESHOLD,
         log_dir: str | Path | None = None,
         verbose: bool = True,
     ) -> None:
         self.robot = robot
         merged = dict(DEFAULT_EXPRESSIONS)
         merged.update(TEAM_EXPRESSIONS if expressions is None else expressions)
-        self.expressions = merged
+        self.face_character = face_character
+        self.expressions = fit_expressions(merged, face_character)
         self.gestures = dict(TEAM_GESTURES if gestures is None else gestures)
         self.pronunciation = dict(TEAM_PRONUNCIATION if pronunciation is None else pronunciation)
         self.gesture_registry = gesture_registry
         self.operator = operator
         self.typed_input = typed_input
         self.silence_seconds = silence_seconds
+        self.vad_mode = vad_mode
+        self.words_stable_seconds = words_stable_seconds
+        self.speech_threshold = speech_threshold
         self.log_dir = Path(log_dir) if log_dir else None
         self.verbose = verbose
         self.quit_requested = False
@@ -210,7 +377,19 @@ class SocialPracticeRunner:
         # End the student's turn after a short pause instead of 3.5 s.
         if getattr(robot, "hearing", None) is not None:
             robot.hearing.silence_duration = self.silence_seconds
+            self._tune_vad(robot.hearing)
         self._register_gestures()
+
+    def _tune_vad(self, hearing: Any) -> None:
+        """Make Gigi's voice activity detection ignore background noise."""
+        if hasattr(hearing, "speech_threshold"):
+            hearing.speech_threshold = self.speech_threshold
+        if getattr(hearing, "vad", None) is not None:
+            try:
+                import webrtcvad
+                hearing.vad = webrtcvad.Vad(self.vad_mode)
+            except Exception as exc:  # Keep Gigi's own VAD if this fails.
+                self._print(f"Could not set VAD mode {self.vad_mode} ({exc}); keeping Gigi's default.")
 
     def _register_gestures(self) -> None:
         registry = self.gesture_registry
@@ -287,8 +466,12 @@ class SocialPracticeRunner:
 
     # --- Listening ----------------------------------------------------------------
 
-    def listen(self, seconds: float) -> str:
-        """Return what the student said within ``seconds`` ('' = silence)."""
+    def listen(self, seconds: float, record: bool = True) -> str:
+        """Return what the student said within ``seconds`` ('' = silence).
+
+        ``record=False`` (used while Gigi sleeps and listens for a greeting)
+        keeps the transcript out of the timing report and the console.
+        """
         if self.typed_input is not None:
             try:
                 return self.typed_input("You (typed): ").strip()
@@ -303,15 +486,20 @@ class SocialPracticeRunner:
         hearing.texts = []
         # Gigi's listener shows the listening ear itself when it starts.
         started = time.time()
+        watch = EndOfTurnWatch(hearing, self.words_stable_seconds).start() if self.words_stable_seconds else None
         try:
             robot.listen_backchannel(timeout=seconds, show_camera_feed=False)
         finally:
+            if watch is not None:
+                watch.stop()
             if getattr(robot, "face", None) is not None:
                 robot.face.feedback_state = None
         waited = time.time() - started
         text = " ".join(t.strip() for t in hearing.texts if t and t.strip()).strip()
-        self.listen_timings.append({"limit": seconds, "waited": round(waited, 2), "heard": text})
-        self._print(f"Heard ({waited:.1f} s of {seconds:g} s): '{text}'")
+        hearing.texts = []
+        if record:
+            self.listen_timings.append({"limit": seconds, "waited": round(waited, 2), "heard": text})
+            self._print(f"Heard ({waited:.1f} s of {seconds:g} s): '{text}'")
         return text
 
     # --- Scenario loop ------------------------------------------------------------
@@ -339,6 +527,8 @@ class SocialPracticeRunner:
             if self.quit_requested:
                 break
             command = self.operator.poll() if self.operator else None
+            while command == "wake":  # Enter during a scenario means nothing.
+                command = self.operator.poll()
             if command == "quit":
                 self.quit_requested = True
                 break
