@@ -135,7 +135,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
   will make it worse. Shorten it.
 - [x] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
   up", times) by Friday noon so she can add pronunciation fixes.
-- [ ] **11. Pull request** into `main` by 6 pm.
+- [x] **11. Pull request** into `main` by 6 pm.
 
 ---
 
