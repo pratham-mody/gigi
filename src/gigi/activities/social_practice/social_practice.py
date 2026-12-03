@@ -60,6 +60,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--windowed", action="store_true", help="Face in a window instead of full screen.")
     parser.add_argument("--silence", type=float, default=sp_runner.DEFAULT_SILENCE_SECONDS,
                         help="Seconds of quiet that end a student's turn.")
+    parser.add_argument("--speech-threshold", type=float, default=sp_runner.DEFAULT_SPEECH_THRESHOLD,
+                        help="Share of audio frames that must be speech (higher ignores more noise).")
     parser.add_argument("--log", help="Folder for text-only session logs (off by default).")
     parser.add_argument("--sessions", type=int, help="Stop after this many students (testing).")
     return parser
@@ -119,6 +121,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         operator=operator,
         typed_input=input if args.typed else None,
         silence_seconds=args.silence,
+        speech_threshold=args.speech_threshold,
         log_dir=args.log,
     )
     runner.prepare_robot()

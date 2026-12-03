@@ -146,6 +146,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--typed", action="store_true", help="Type replies instead of using the microphone")
     parser.add_argument("--mic-check", action="store_true", help="Only measure listening (3 tries)")
     parser.add_argument("--silence", type=float, default=3.0, help="Pause in seconds that ends a turn (default 3.0)")
+    parser.add_argument("--speech-threshold", type=float, default=0.30,
+                        help="Share of audio frames that must be speech (default 0.30)")
     parser.add_argument("--log", help="Folder for a text-only session log")
     args = parser.parse_args(argv)
 
@@ -159,6 +161,7 @@ def main(argv: list[str]) -> int:
         operator=sp_runner.OperatorConsole().start() if not args.typed else None,
         typed_input=input if args.typed else None,
         silence_seconds=args.silence,
+        speech_threshold=args.speech_threshold,
         log_dir=args.log,
     )
     runner.prepare_robot()

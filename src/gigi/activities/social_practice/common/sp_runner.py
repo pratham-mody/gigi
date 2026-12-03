@@ -101,6 +101,15 @@ TEAM_PRONUNCIATION: dict[str, str] = _optional_attr("sp_voice", "PRONUNCIATION_F
 DEFAULT_SILENCE_SECONDS = 3.0
 
 
+# Gigi's VAD counts an audio chunk as speech when 10% of its frames look like
+# speech (webrtcvad mode 2). In the laptop test, room noise passed that test,
+# so the listener never saw 3 s of "silence" and every turn ran to the full
+# 12 s, and Whisper turned noise into phrases like "Thank you for watching".
+# Stricter defaults: the most aggressive VAD mode and 30% speech frames.
+DEFAULT_VAD_MODE = 3
+DEFAULT_SPEECH_THRESHOLD = 0.30
+
+
 class _NullLogger:
     """Stands in for Gigi's InteractionLogger so no conversation text is saved."""
 
@@ -170,6 +179,8 @@ class SocialPracticeRunner:
         operator: OperatorConsole | None = None,
         typed_input: Callable[[str], str] | None = None,
         silence_seconds: float = DEFAULT_SILENCE_SECONDS,
+        vad_mode: int = DEFAULT_VAD_MODE,
+        speech_threshold: float = DEFAULT_SPEECH_THRESHOLD,
         log_dir: str | Path | None = None,
         verbose: bool = True,
     ) -> None:
@@ -183,6 +194,8 @@ class SocialPracticeRunner:
         self.operator = operator
         self.typed_input = typed_input
         self.silence_seconds = silence_seconds
+        self.vad_mode = vad_mode
+        self.speech_threshold = speech_threshold
         self.log_dir = Path(log_dir) if log_dir else None
         self.verbose = verbose
         self.quit_requested = False
@@ -212,7 +225,19 @@ class SocialPracticeRunner:
         # End the student's turn after a short pause instead of 3.5 s.
         if getattr(robot, "hearing", None) is not None:
             robot.hearing.silence_duration = self.silence_seconds
+            self._tune_vad(robot.hearing)
         self._register_gestures()
+
+    def _tune_vad(self, hearing: Any) -> None:
+        """Make Gigi's voice activity detection ignore background noise."""
+        if hasattr(hearing, "speech_threshold"):
+            hearing.speech_threshold = self.speech_threshold
+        if getattr(hearing, "vad", None) is not None:
+            try:
+                import webrtcvad
+                hearing.vad = webrtcvad.Vad(self.vad_mode)
+            except Exception as exc:  # Keep Gigi's own VAD if this fails.
+                self._print(f"Could not set VAD mode {self.vad_mode} ({exc}); keeping Gigi's default.")
 
     def _register_gestures(self) -> None:
         registry = self.gesture_registry
