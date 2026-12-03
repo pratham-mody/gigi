@@ -31,7 +31,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
 ### Wednesday, December 2
 
-- [ ] **1. Validator script** `tools/sp_validate_scenarios.py`
+- [x] **1. Validator script** `tools/sp_validate_scenarios.py`
 
   Usage: `python tools/sp_validate_scenarios.py`
 
