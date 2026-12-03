@@ -1,0 +1,269 @@
+{
+  "id": "s1_meeting_someone",
+  "title": "Meeting and Talking to Someone New",
+  "learning_goal": "Help students initiate conversations, introduce themselves, respond to informal greetings, keep up small talk, and recognize when a conversation is naturally ending.",
+  "start_step": "greet",
+  "steps": {
+    "greet": {
+      "say": "Hi! I'm Gigi. I don't think we've met before. What's your name?",
+      "face": "happy",
+      "gesture": "sp_wave",
+      "listen": true,
+      "answers": [
+        {
+          "type": "full_intro",
+          "match_any": ["nice to meet you", "nice meeting you", "pleased to meet you", "good to meet you", "great to meet you"],
+          "say": "Nice to meet you too! That's a friendly way to introduce yourself.",
+          "explain": "It shows you're happy to meet them.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "small_talk"
+        },
+        {
+          "type": "name_only",
+          "match_any": [],
+          "max_words": 6,
+          "match_none": ["what", "sorry", "repeat", "pardon", "again", "huh"],
+          "say": "That's a good start. Next time, add: Nice to meet you too!",
+          "face": "nod",
+          "gesture": null,
+          "next": "small_talk"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say something like: Hi, I'm Alex. Nice to meet you!",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! You can just tell me your name.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to say it: Hi, I'm Alex. Nice to meet you! Let's keep going.",
+        "face": "happy",
+        "gesture": null,
+        "next": "small_talk"
+      }
+    },
+    "small_talk": {
+      "say": "So, how's your day going?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "positive_ask_back",
+          "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours"],
+          "match_none": ["not good", "not great", "not well", "not so good", "not fine", "tired", "stressed", "awful", "terrible", "bad day", "long day", "exhausted"],
+          "say": "I'm glad! My day is going well too, thanks for asking.",
+          "explain": "Asking a question back, like 'How about you?', keeps a casual conversation going.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "whats_up"
+        },
+        {
+          "type": "negative",
+          "match_any": ["tired", "bad", "stressed", "long day", "not great", "not good", "not well", "not so good", "awful", "terrible", "exhausted", "rough"],
+          "match_none": ["not bad", "not too bad"],
+          "say": "Oh no, I hope it gets better! It's okay to be honest in small talk.",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "whats_up"
+        },
+        {
+          "type": "positive",
+          "match_any": ["good", "great", "fine", "well", "not bad", "not too bad", "pretty good", "okay", "alright", "awesome", "nice"],
+          "say": "That's good! I've had a nice day too.",
+          "explain": "Asking 'How about you?' back is a great way to keep a casual conversation going.",
+          "face": "nod",
+          "gesture": null,
+          "next": "whats_up"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! A short answer works, like 'Pretty good, how about you?'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! A short answer like 'Pretty good!' is perfect.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to answer: Pretty good, how about you? Let's keep going.",
+        "face": "happy",
+        "gesture": null,
+        "next": "whats_up"
+      }
+    },
+    "whats_up": {
+      "say": "When a classmate says 'What's up?', what would you say?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "short_casual",
+          "match_any": ["not much", "nothing much", "not a lot", "not too much", "nothing", "just", "chilling", "heading", "hanging out", "same old", "all good", "hey", "hi", "hello", "whats up"],
+          "max_words": 8,
+          "say": "Nice! That's a perfect casual answer.",
+          "explain": "'What's up' is just a casual hello. No need to explain your whole day.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "pause_intro"
+        },
+        {
+          "type": "long_answer",
+          "match_any": [],
+          "min_words": 9,
+          "match_none": ["repeat", "say that again", "dont understand", "what do you mean", "pardon"],
+          "say": "Good try! A short answer is enough here. For example: Not much, you?",
+          "explain": "'What's up' is just a casual hello, not a real question.",
+          "face": "encouraging",
+          "gesture": "sp_shrug",
+          "next": "pause_intro"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! Keep it short, like 'Not much, you?' or 'Just heading to class!'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! A short answer like 'Not much!' is all you need.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "A short answer works best, like: Not much, how about you? Let's keep going.",
+        "face": "happy",
+        "gesture": null,
+        "next": "pause_intro"
+      }
+    },
+    "pause_intro": {
+      "say": "Little pauses in a conversation are totally normal! A simple question can keep things going.",
+      "face": "thinking",
+      "gesture": "sp_thinking_look",
+      "listen": false,
+      "next": "campus_question"
+    },
+    "campus_question": {
+      "say": "What do you like doing around campus?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "library_study",
+          "match_any": ["library", "study", "studying", "reading", "books", "homework"],
+          "say": "That's nice! A quiet place to study is great to have on campus.",
+          "explain": "Sharing what you like doing gives the other person something easy to ask about.",
+          "face": "nod",
+          "gesture": null,
+          "next": "closing"
+        },
+        {
+          "type": "gym_sports",
+          "match_any": ["gym", "sports", "sport", "basketball", "soccer", "football", "tennis", "running", "swimming", "work out", "workout", "exercise", "yoga", "volleyball", "cricket"],
+          "say": "That's awesome! Staying active is a great way to meet people too.",
+          "explain": "Sharing what you like doing gives the other person something easy to ask about.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "closing"
+        },
+        {
+          "type": "food_coffee",
+          "match_any": ["food", "eat", "eating", "coffee", "cafe", "lunch", "dinner", "breakfast", "dining", "restaurant", "tea", "snacks"],
+          "say": "That sounds great! Trying food spots on campus is always fun.",
+          "explain": "Sharing what you like doing gives the other person something easy to ask about.",
+          "face": "happy",
+          "gesture": null,
+          "next": "closing"
+        },
+        {
+          "type": "dont_know",
+          "match_any": ["dont know", "not sure", "nothing really", "not really", "no idea", "im new", "still new"],
+          "say": "That's okay! You can just say: I'm still exploring campus.",
+          "explain": "Saying you're new is a great conversation starter. People often suggest fun things to try.",
+          "face": "encouraging",
+          "gesture": null,
+          "next": "closing"
+        },
+        {
+          "type": "any_activity",
+          "match_any": [],
+          "min_words": 2,
+          "match_none": ["what", "sorry", "repeat", "pardon", "dont understand"],
+          "say": "That sounds fun!",
+          "explain": "Sharing what you like doing gives the other person something easy to ask about.",
+          "face": "happy",
+          "gesture": null,
+          "next": "closing"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! Try a full sentence, like 'I like going to the gym.'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! You can say something simple, like 'I like going to the library.'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to answer: I like studying at the library. Let's keep going.",
+        "face": "happy",
+        "gesture": null,
+        "next": "closing"
+      }
+    },
+    "closing": {
+      "say": "It was nice meeting you! I'll see you around.",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "friendly_goodbye",
+          "match_any": ["nice meeting you", "nice to meet you", "nice talking", "see you", "bye", "goodbye", "take care", "later", "you too", "have a good", "have a nice", "have a great", "see ya", "thanks", "thank you"],
+          "say": "Bye! It was great talking with you.",
+          "explain": "'Nice meeting you' and 'See you around' are friendly ways to end a chat.",
+          "face": "happy",
+          "gesture": "sp_wave_goodbye",
+          "next": "END"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'Nice meeting you too! Bye!'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! You can just say 'Bye, see you around!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to say goodbye: Nice meeting you too, see you around!",
+        "face": "happy",
+        "gesture": "sp_wave_goodbye",
+        "next": "END"
+      }
+    }
+  }
+}

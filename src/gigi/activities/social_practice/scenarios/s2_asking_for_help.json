@@ -1,0 +1,240 @@
+{
+  "id": "s2_asking_for_help",
+  "title": "Asking for Help and Clarification",
+  "learning_goal": "Help students feel comfortable approaching someone, asking for assistance, listening to directions, and requesting clarification when they do not understand.",
+  "start_step": "set_scene",
+  "steps": {
+    "set_scene": {
+      "say": "Let's pretend you're on campus, looking for the library. I'll be someone nearby!",
+      "face": "happy",
+      "gesture": "sp_turn_to_student",
+      "listen": false,
+      "next": "ask_help"
+    },
+    "ask_help": {
+      "say": "Hi there! Can I help you with something?",
+      "face": "happy",
+      "gesture": "sp_wave",
+      "listen": true,
+      "answers": [
+        {
+          "type": "polite_request",
+          "match_any": ["could you", "can you", "would you", "do you know", "please", "excuse me"],
+          "say": "Of course! Walk straight ahead and turn left at the student center. The library will be on your right.",
+          "explain": "Nice and polite! Starting with 'Excuse me' is a good way to ask.",
+          "face": "happy",
+          "gesture": "sp_explain_direction",
+          "next": "check_clear"
+        },
+        {
+          "type": "direct_question",
+          "match_any": ["where is", "wheres", "library", "how do i get", "where", "looking for", "find", "lost", "help me", "need help"],
+          "say": "Of course! Walk straight ahead and turn left at the student center. The library will be on your right.",
+          "explain": "That works! A more polite way is: Could you tell me where it is?",
+          "face": "happy",
+          "gesture": "sp_explain_direction",
+          "next": "check_clear"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can ask: Excuse me, could you tell me where the library is?",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can start by saying 'Excuse me!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "That's okay! You could ask: Excuse me, where's the library? It's straight ahead, then left at the student center.",
+        "face": "happy",
+        "gesture": "sp_explain_direction",
+        "next": "check_clear"
+      }
+    },
+    "check_clear": {
+      "say": "Does that make sense?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "asks_repeat",
+          "match_any": ["repeat", "repeat that", "again", "sorry", "pardon", "say that again", "slower", "one more time"],
+          "say": "Good idea to ask!",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "repeat_directions"
+        },
+        {
+          "type": "dont_understand",
+          "match_any": ["dont understand", "what do you mean", "confused", "not sure", "dont get it", "no", "not really"],
+          "match_none": ["no problem"],
+          "say": "That's okay! Next time, you can say: Could you repeat that, please?",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "repeat_directions"
+        },
+        {
+          "type": "understood",
+          "match_any": ["yes", "yeah", "yep", "makes sense", "got it", "okay", "ok", "sure", "thanks", "thank you", "i understand", "perfect"],
+          "say": "Great! Let's make sure you've got it.",
+          "face": "nod",
+          "gesture": null,
+          "next": "check_understanding"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'Yes, got it!' or 'Could you repeat that, please?'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. If you're not sure, you can say 'Could you repeat that?'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "No problem, here it is again: walk straight ahead and turn left at the student center.",
+        "face": "happy",
+        "gesture": "sp_explain_direction",
+        "next": "check_understanding"
+      }
+    },
+    "repeat_directions": {
+      "say": "Here it is again: walk straight ahead, then turn left at the student center.",
+      "explain": "It's always okay to ask someone to repeat instead of pretending to understand.",
+      "face": "understanding",
+      "gesture": "sp_explain_direction",
+      "listen": false,
+      "next": "check_understanding"
+    },
+    "check_understanding": {
+      "say": "So, which way do you turn at the student center?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "correct_left",
+          "match_any": ["left"],
+          "match_none": ["right"],
+          "say": "Exactly! You've got it.",
+          "explain": "Saying the key step back is a smart way to check you understood.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "thanking"
+        },
+        {
+          "type": "wrong_direction",
+          "match_any": ["right", "straight"],
+          "say": "Close! It's left at the student center.",
+          "face": "encouraging",
+          "gesture": "sp_shrug",
+          "next": "RETRY"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! Just one word is enough: left or right?",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. Just say left or right.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "No problem! You turn left at the student center, and the library is on your right.",
+        "face": "happy",
+        "gesture": "sp_explain_direction",
+        "next": "thanking"
+      }
+    },
+    "thanking": {
+      "say": "Is there anything else I can help with?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "says_thanks",
+          "match_any": ["thank", "thanks", "appreciate"],
+          "say": "You're welcome! Happy to help.",
+          "explain": "Saying 'thank you' shows you appreciate someone's help.",
+          "face": "nod",
+          "gesture": null,
+          "next": "closing"
+        },
+        {
+          "type": "no_thanks_word",
+          "match_any": ["no", "nope", "im good", "thats all", "thats it", "nothing", "im okay", "im fine", "all good"],
+          "say": "You're welcome! Tip: adding 'thank you' is always a nice touch.",
+          "face": "happy",
+          "gesture": null,
+          "next": "closing"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'No, that's all. Thank you!'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can say 'That's all, thank you!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to say it: No, that's all. Thank you for your help!",
+        "face": "happy",
+        "gesture": null,
+        "next": "closing"
+      }
+    },
+    "closing": {
+      "say": "Good luck finding the library! Have a great day.",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "you_too",
+          "match_any": ["you too", "same to you", "you as well", "thanks", "thank you", "bye", "goodbye", "see you", "have a good"],
+          "say": "Bye! It was nice helping you.",
+          "explain": "Saying 'You too!' is a friendly way to end a conversation.",
+          "face": "happy",
+          "gesture": "sp_wave_goodbye",
+          "next": "END"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'Thanks, you too!'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! You can just say 'Thanks, you too!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to say goodbye: Thanks, you too! Bye!",
+        "face": "happy",
+        "gesture": "sp_wave_goodbye",
+        "next": "END"
+      }
+    }
+  }
+}

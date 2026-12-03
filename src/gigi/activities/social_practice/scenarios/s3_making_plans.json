@@ -1,0 +1,342 @@
+{
+  "id": "s3_making_plans",
+  "title": "Making Plans and Socializing",
+  "learning_goal": "Help students start social plans, express interest, accept or politely decline invitations, and coordinate plans through a natural back-and-forth conversation.",
+  "start_step": "week_check",
+  "steps": {
+    "week_check": {
+      "say": "Let's pretend we're classmates making weekend plans. Hey! How's your week going?",
+      "face": "happy",
+      "gesture": "sp_turn_to_student",
+      "listen": true,
+      "answers": [
+        {
+          "type": "positive_ask_back",
+          "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours"],
+          "match_none": ["not good", "not great", "not well", "not so good", "tired", "stressed", "awful", "terrible", "bad week", "long week", "long day", "exhausted"],
+          "say": "Going well, thanks for asking! I was thinking about doing something fun this weekend.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "suggest"
+        },
+        {
+          "type": "negative",
+          "match_any": ["tired", "bad", "stressed", "long week", "long day", "not great", "not good", "not well", "not so good", "awful", "terrible", "exhausted", "rough", "busy"],
+          "match_none": ["not bad", "not too bad"],
+          "say": "Oh no, I hope it gets better! I was thinking about doing something fun this weekend.",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "suggest"
+        },
+        {
+          "type": "positive",
+          "match_any": ["good", "great", "fine", "well", "not bad", "not too bad", "pretty good", "okay", "alright", "awesome", "nice"],
+          "say": "Glad to hear it! I was thinking about doing something fun this weekend.",
+          "face": "happy",
+          "gesture": null,
+          "next": "suggest"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say something like 'Pretty good! How about yours?'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! A short answer like 'Pretty good!' works.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to answer: Pretty good, how about yours? I was thinking about doing something fun this weekend.",
+        "face": "happy",
+        "gesture": null,
+        "next": "suggest"
+      }
+    },
+    "suggest": {
+      "say": "Would you like to grab coffee sometime?",
+      "face": "happy",
+      "gesture": "sp_invite",
+      "listen": true,
+      "answers": [
+        {
+          "type": "maybe",
+          "match_any": ["maybe", "not sure", "possibly", "might", "perhaps", "another time"],
+          "say": "No worries! Saying 'maybe' is totally fine.",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "another_day"
+        },
+        {
+          "type": "decline",
+          "match_any": ["cant", "cannot", "busy", "sorry", "no thanks", "not this", "no", "dont think"],
+          "match_none": ["no problem"],
+          "say": "No problem! It's okay to say no.",
+          "explain": "A polite way to say no is: Sorry, I can't this weekend.",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "closing_soft"
+        },
+        {
+          "type": "accept",
+          "match_any": ["sure", "yes", "yeah", "love to", "sounds fun", "sounds good", "sounds great", "okay", "ok", "definitely", "id like", "of course", "why not", "great idea", "absolutely"],
+          "say": "Awesome! Let's figure out when.",
+          "explain": "'That sounds fun' or 'I'd love to' are natural ways to accept an invitation.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "ask_day"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'Sure, that sounds fun!' or 'Sorry, I can't this weekend.'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can say yes, no, or maybe!",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to answer: Sure, that sounds fun! Let's figure out when.",
+        "face": "happy",
+        "gesture": null,
+        "next": "ask_day"
+      }
+    },
+    "ask_day": {
+      "say": "Great! Are you free on Saturday?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "save_as": "day",
+      "answers": [
+        {
+          "type": "yes_free",
+          "match_any": ["yes", "yeah", "yep", "free", "works", "sure", "of course", "sounds good"],
+          "match_none": ["not free", "cant", "cannot", "busy", "no", "monday", "tuesday", "wednesday", "thursday", "friday", "sunday", "tomorrow", "next week"],
+          "say": "Awesome, Saturday it is!",
+          "face": "nod",
+          "gesture": null,
+          "next": "ask_time"
+        },
+        {
+          "type": "other_day",
+          "match_any": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow", "weekend", "next week"],
+          "match_none": ["not free", "cant", "cannot", "busy"],
+          "say": "{day} works for me!",
+          "say_without_slot": "That works for me!",
+          "face": "happy",
+          "gesture": null,
+          "next": "ask_time"
+        },
+        {
+          "type": "not_free",
+          "match_any": ["not free", "cant", "cannot", "busy", "no", "nope"],
+          "say": "No problem, what day works for you?",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "RETRY"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You could say: Yes, I'm free! Or: How about Sunday?",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can say 'Yes, I'm free!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "No problem! Let's say Saturday, then.",
+        "face": "happy",
+        "gesture": null,
+        "next": "ask_time"
+      }
+    },
+    "ask_time": {
+      "say": "How about 2 PM?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "save_as": "time",
+      "answers": [
+        {
+          "type": "other_time",
+          "match_any": ["am", "pm", "oclock", "noon", "morning", "afternoon", "evening", "night"],
+          "say": "{time} works! Let's meet at the campus coffee shop.",
+          "say_without_slot": "That time works! Let's meet at the campus coffee shop.",
+          "face": "happy",
+          "gesture": null,
+          "next": "confirm_plan"
+        },
+        {
+          "type": "accept_time",
+          "match_any": ["works", "that works", "works for me", "sounds good", "perfect", "okay", "ok", "sure", "yes", "yeah", "great", "fine"],
+          "match_none": ["doesnt", "dont", "cant", "busy", "no", "not"],
+          "say": "Perfect! Let's meet at the campus coffee shop.",
+          "explain": "'That works for me' is a natural way to agree to a time.",
+          "face": "happy",
+          "gesture": null,
+          "next": "confirm_plan"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You could say: That works for me! Or pick a time, like 3 PM.",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can say 'That works for me!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "No problem! Let's say 2 PM at the campus coffee shop.",
+        "face": "happy",
+        "gesture": null,
+        "next": "confirm_plan"
+      }
+    },
+    "confirm_plan": {
+      "say": "So, when are we meeting?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "has_time",
+          "match_any": ["pm", "am", "oclock", "noon", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+          "say": "Exactly! {day} at {time} at the campus coffee shop.",
+          "say_without_slot": "Exactly! That's our plan. See you at the campus coffee shop!",
+          "explain": "Repeating the time and place helps make sure everyone understands the plan.",
+          "face": "celebrating",
+          "gesture": "sp_celebrate",
+          "next": "closing"
+        },
+        {
+          "type": "day_only",
+          "match_any": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow"],
+          "say": "Almost! Don't forget the time too.",
+          "face": "encouraging",
+          "gesture": "sp_shrug",
+          "next": "RETRY"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! Try saying the day and the time, like 'Saturday at 2 PM.'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can say the day and the time.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "No problem! Saying the day and time back helps confirm the plan.",
+        "face": "happy",
+        "gesture": null,
+        "next": "closing"
+      }
+    },
+    "closing": {
+      "say": "Looking forward to it! See you later!",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "goodbye",
+          "match_any": ["see you", "see ya", "bye", "goodbye", "later", "sounds good", "looking forward", "me too", "you too", "take care"],
+          "say": "Bye! Have a great day!",
+          "explain": "A friendly 'See you!' is a natural way to end a conversation.",
+          "face": "happy",
+          "gesture": "sp_wave_goodbye",
+          "next": "END"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You can say 'See you then!'",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "No rush! You can just say 'See you!'",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 2,
+      "after_max_retries": {
+        "say": "Here's one way to say goodbye: Sounds good, see you then! Bye!",
+        "face": "happy",
+        "gesture": "sp_wave_goodbye",
+        "next": "END"
+      }
+    },
+    "another_day": {
+      "say": "Want to try another day?",
+      "face": "happy",
+      "gesture": null,
+      "listen": true,
+      "answers": [
+        {
+          "type": "agrees_later",
+          "match_any": ["sure", "yes", "yeah", "okay", "ok", "maybe", "next week", "another day", "sounds good", "of course", "definitely", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow", "weekend"],
+          "match_none": ["not", "cant", "cannot", "busy", "dont"],
+          "say": "Sounds good! Suggesting another day keeps plans friendly.",
+          "face": "happy",
+          "gesture": null,
+          "next": "closing_soft"
+        },
+        {
+          "type": "not_now",
+          "match_any": ["no", "nope", "not really", "no thanks", "not sure", "cant", "cannot", "busy", "dont think", "im good", "im okay"],
+          "say": "No problem!",
+          "face": "understanding",
+          "gesture": "sp_small_neck_move",
+          "next": "closing_soft"
+        }
+      ],
+      "fallback": {
+        "say": "That's okay! You could say: Sure, maybe next week! Or: No thanks.",
+        "face": "encouraging",
+        "gesture": "sp_shrug",
+        "next": "RETRY"
+      },
+      "silence": {
+        "say": "Take your time. You can just say yes or no.",
+        "face": "encouraging",
+        "gesture": "sp_thinking_look"
+      },
+      "max_retries": 1,
+      "after_max_retries": {
+        "say": "That's okay! Saying 'maybe next week' is a friendly way to keep plans open.",
+        "face": "happy",
+        "gesture": null,
+        "next": "closing_soft"
+      }
+    },
+    "closing_soft": {
+      "say": "Maybe next time, then! See you later!",
+      "face": "happy",
+      "gesture": "sp_wave_goodbye",
+      "listen": false,
+      "next": "END"
+    }
+  }
+}
