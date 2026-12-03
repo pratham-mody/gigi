@@ -119,7 +119,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 ### Thursday, December 3
 
 - [x] **5. Scenario 2 JSON + tests.**
-- [ ] **6. Scenario 3 JSON + tests.**
+- [x] **6. Scenario 3 JSON + tests.**
 - [ ] **7. Play Scenario 1 in the text simulator** (Pratham pushes it to `main`
   on Wednesday night). Update your branch from `main` first, then:
   `python tools/sp_chat_sim.py s1_meeting_someone`
