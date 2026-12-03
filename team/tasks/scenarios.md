@@ -31,7 +31,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
 ### Wednesday, December 2
 
-- [ ] **1. Validator script** `tools/sp_validate_scenarios.py`
+- [x] **1. Validator script** `tools/sp_validate_scenarios.py`
 
   Usage: `python tools/sp_validate_scenarios.py`
 
@@ -102,7 +102,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
   **Check:** run it now (no scenario files yet); it should print
   `No scenario files found` and exit 1.
 
-- [ ] **2. Unit test** `tests/test_sp_scenarios.py`
+- [x] **2. Unit test** `tests/test_sp_scenarios.py`
 
   A `unittest.TestCase` that runs the validator's checking function on all
   files and fails if any problem is returned. Import the validator by file
@@ -111,16 +111,16 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
   **Check:** `python -m unittest tests.test_sp_scenarios -v`
 
-- [ ] **3. Scenario 1 JSON** `s1_meeting_someone.json` using the step map below.
-- [ ] **4. Scenario 1 tests** `tests_s1.json` (at least 4 per listen step).
+- [x] **3. Scenario 1 JSON** `s1_meeting_someone.json` using the step map below.
+- [x] **4. Scenario 1 tests** `tests_s1.json` (at least 4 per listen step).
 
   **Check:** `python tools/sp_validate_scenarios.py` prints `OK` for both files.
 
 ### Thursday, December 3
 
-- [ ] **5. Scenario 2 JSON + tests.**
-- [ ] **6. Scenario 3 JSON + tests.**
-- [ ] **7. Play Scenario 1 in the text simulator** (Pratham pushes it to `main`
+- [x] **5. Scenario 2 JSON + tests.**
+- [x] **6. Scenario 3 JSON + tests.**
+- [x] **7. Play Scenario 1 in the text simulator** (Pratham pushes it to `main`
   on Wednesday night). Update your branch from `main` first, then:
   `python tools/sp_chat_sim.py s1_meeting_someone`
   Type replies like a real student would, including bad and silent ones (press
@@ -128,14 +128,14 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
 ### Friday, December 4
 
-- [ ] **8. Matching check passes:** `python tools/sp_check_matching.py`
+- [x] **8. Matching check passes:** `python tools/sp_check_matching.py`
   (from Pratham) shows every test case passing. If one fails, change the
   phrases in the scenario (not the test) unless the test was wrong.
-- [ ] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
+- [x] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
   will make it worse. Shorten it.
-- [ ] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
+- [x] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
   up", times) by Friday noon so she can add pronunciation fixes.
-- [ ] **11. Pull request** into `main` by 6 pm.
+- [x] **11. Pull request** into `main` by 6 pm.
 
 ---
 
