@@ -118,7 +118,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
 ### Thursday, December 3
 
-- [ ] **5. Scenario 2 JSON + tests.**
+- [x] **5. Scenario 2 JSON + tests.**
 - [ ] **6. Scenario 3 JSON + tests.**
 - [ ] **7. Play Scenario 1 in the text simulator** (Pratham pushes it to `main`
   on Wednesday night). Update your branch from `main` first, then:
