@@ -50,6 +50,15 @@ class RobotCheckTests(unittest.TestCase):
             check.step_through = original
         self.assertEqual(runner.moves, ["sp_sleep_pose", "sp_home", "sp_wave"])
 
+    def test_directions_suggest_constants(self):
+        runner = FakeRunner()
+        runner.gesture_registry = {}
+        answers = iter(["r", "y", "n", "y", "s"])
+        result = check.check_directions(runner, ask=lambda prompt: next(answers))
+        self.assertEqual(result, {"NECK_LEFT": 1.0, "TORSO_LEFT": -1.0, "RIGHT_SHOULDER_UP": 1.0})
+        self.assertEqual(runner.moves.count("sp_probe_neck"), 2)  # repeated once
+        self.assertIn("sp_probe_left_shoulder", runner.gesture_registry)
+
     def test_scenario_lines_skip_placeholders(self):
         scenario = copy.deepcopy(SCENARIO)
         with tempfile.TemporaryDirectory() as tmp:

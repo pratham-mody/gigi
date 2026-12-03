@@ -6,6 +6,7 @@ and note fixes. After each item: Enter = next, r = repeat, q = quit.
 
 Usage, on Gigi (or a laptop with Gigi installed), from the repository root:
 
+    python tools/sp_robot_check.py directions          # which way +values move each servo
     python tools/sp_robot_check.py gestures            # every sp_* gesture (Varuna)
     python tools/sp_robot_check.py gestures sp_wave    # just one
     python tools/sp_robot_check.py faces               # every expression (Ishika)
@@ -104,6 +105,51 @@ def check_gestures(runner: Any, names: Iterable[str]) -> None:
     step_through(items, show)
 
 
+# Small, slow, safe moves: each servo to +0.3 and back. What you see tells
+# Varuna how to set the direction constants at the top of sp_gestures.py.
+DIRECTION_PROBES = [
+    ("neck", "NECK_LEFT", "Did Gigi's HEAD turn to GIGI'S LEFT (your right, facing Gigi)?"),
+    ("torso", "TORSO_LEFT", "Did Gigi's BODY turn to GIGI'S LEFT (your right, facing Gigi)?"),
+    ("right_shoulder", "RIGHT_SHOULDER_UP", "Did Gigi's RIGHT arm go UP?"),
+    ("left_shoulder", "LEFT_SHOULDER_UP", "Did Gigi's LEFT arm go UP?"),
+]
+
+
+def probe_gesture(motor: str, amount: float = 0.3) -> list[dict[str, Any]]:
+    return [
+        {"time": 1.5, "motors": {motor: amount}},
+        {"time": 3.0, "motors": {motor: amount}},
+        {"time": 4.0, "motors": {motor: 0.0}},
+    ]
+
+
+def check_directions(runner: Any, ask: Callable[[str], str] = input) -> dict[str, float]:
+    """Move each servo to +0.3 and back; return suggested constants."""
+    registry = runner.gesture_registry if runner.gesture_registry is not None else {}
+    results: dict[str, float] = {}
+    for motor, constant, question in DIRECTION_PROBES:
+        name = f"sp_probe_{motor}"
+        registry[name] = probe_gesture(motor)
+        runner.gestures[name] = registry[name]
+        while True:
+            print(f"\nMoving {motor} to +0.3 and back...")
+            runner.move(name)
+            answer = ask(f"  {question} (y = yes, n = no, r = repeat, s = didn't move): ").strip().lower()
+            if answer in ("y", "n", "s"):
+                break
+        if answer == "y":
+            results[constant] = 1.0
+        elif answer == "n":
+            results[constant] = -1.0
+        else:
+            print(f"  {motor} did not move: check calibration and wiring before Saturday.")
+    if results:
+        print("\nSet these at the top of sp_gestures.py (send to Varuna):")
+        for constant, value in results.items():
+            print(f"  {constant} = {value}")
+    return results
+
+
 def check_faces(runner: Any) -> None:
     step_through(sorted(runner.expressions), runner.show_expression)
 
@@ -140,7 +186,7 @@ def check_mic(runner: Any) -> None:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("check", choices=["gestures", "faces", "lines", "sensor", "mic"])
+    parser.add_argument("check", choices=["directions", "gestures", "faces", "lines", "sensor", "mic"])
     parser.add_argument("names", nargs="*", help="Gesture names, or a scenario id for 'lines'")
     parser.add_argument("--windowed", action="store_true")
     args = parser.parse_args(argv)
@@ -150,7 +196,9 @@ def main(argv: list[str]) -> int:
         return 0
     runner = build_runner(args.windowed)
     try:
-        if args.check == "gestures":
+        if args.check == "directions":
+            check_directions(runner)
+        elif args.check == "gestures":
             check_gestures(runner, args.names)
         elif args.check == "faces":
             check_faces(runner)
