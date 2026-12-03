@@ -54,7 +54,10 @@ YES_ANSWER = {"type": "yes", "match_any": ["yes", "yeah", "sure", "another", "ok
 NO_ANSWER = {"type": "no", "match_any": ["no", "nope", "not now", "bye", "done", "later", "stop", "thats all", "im good"]}
 
 MENU_LISTEN_SECONDS = 12.0
-VOICE_WAKE_BURST_SECONDS = 5.0
+# Each listening burst reopens the mic and Whisper only transcribes 2 s audio
+# buffers, so a greeting near the end of a short burst was cut off before it
+# was transcribed. 10 s bursts make that much less likely.
+VOICE_WAKE_BURST_SECONDS = 10.0
 AWAY_COOLDOWN_SECONDS = 5.0
 
 
@@ -133,6 +136,8 @@ class SocialPracticeSession:
                     return "keyboard"  # Typed mode: an empty line is the Enter key.
                 if heard and is_greeting(heard):
                     return "voice"
+                if heard:  # Content is not shown or kept, only that speech was heard.
+                    self.runner._print("Heard speech while asleep, but no greeting (say hi / hey / hello / Gigi).")
             else:
                 self.sleep(0.25)
         return None
