@@ -156,7 +156,7 @@ you never call the motors yourself.
   **Check:** run it and open every GIF. Each gesture should clearly show its
   meaning, move slowly and smoothly, and never look jerky.
 
-- [ ] **4. Commit the GIFs** in `team/previews/gestures/`.
+- [x] **4. Commit the GIFs** in `team/previews/gestures/`.
 
 ### Friday, December 4
 
