@@ -133,7 +133,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
   phrases in the scenario (not the test) unless the test was wrong.
 - [x] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
   will make it worse. Shorten it.
-- [ ] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
+- [x] **10. Send Ishika the list of unusual words** (names, "Gigi", "what's
   up", times) by Friday noon so she can add pronunciation fixes.
 - [ ] **11. Pull request** into `main` by 6 pm.
 
