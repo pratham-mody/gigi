@@ -105,9 +105,12 @@ DEFAULT_SILENCE_SECONDS = 3.0
 # speech (webrtcvad mode 2). In the laptop test, room noise passed that test,
 # so the listener never saw 3 s of "silence" and every turn ran to the full
 # 12 s, and Whisper turned noise into phrases like "Thank you for watching".
-# Stricter defaults: the most aggressive VAD mode and 30% speech frames.
+# Stricter defaults: the most aggressive VAD mode, and 15% speech frames.
+# 30% was tried first, but a short word ("hi", "yes", "left") fills only about
+# 20% of a 2 s chunk, so Gigi never heard "Hi Gigi" while asleep. Long noisy
+# turns are now ended by EndOfTurnWatch instead of a high threshold.
 DEFAULT_VAD_MODE = 3
-DEFAULT_SPEECH_THRESHOLD = 0.30
+DEFAULT_SPEECH_THRESHOLD = 0.15
 
 
 # End a turn once Whisper has produced no new words for this long. Gigi's own

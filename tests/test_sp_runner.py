@@ -94,7 +94,7 @@ class PrepareTests(unittest.TestCase):
         self.assertIsNone(robot.voice_encoder)
         self.assertTrue(robot.disable_face_tracking)
         self.assertEqual(robot.hearing.silence_duration, sp_runner.DEFAULT_SILENCE_SECONDS)
-        self.assertEqual(robot.hearing.speech_threshold, 0.30)
+        self.assertEqual(robot.hearing.speech_threshold, 0.15)
         self.assertIn("sp_wave", registry)
         self.assertIn("home", registry)
         # Gigi's conversation logger is replaced by a no-op unless logging was asked for.
