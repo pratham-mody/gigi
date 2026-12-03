@@ -128,7 +128,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
 ### Friday, December 4
 
-- [ ] **8. Matching check passes:** `python tools/sp_check_matching.py`
+- [x] **8. Matching check passes:** `python tools/sp_check_matching.py`
   (from Pratham) shows every test case passing. If one fails, change the
   phrases in the scenario (not the test) unless the test was wrong.
 - [ ] **9. Read every line out loud once.** If it's hard to say, Gigi's voice
