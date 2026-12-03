@@ -111,7 +111,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
 
   **Check:** `python -m unittest tests.test_sp_scenarios -v`
 
-- [ ] **3. Scenario 1 JSON** `s1_meeting_someone.json` using the step map below.
+- [x] **3. Scenario 1 JSON** `s1_meeting_someone.json` using the step map below.
 - [ ] **4. Scenario 1 tests** `tests_s1.json` (at least 4 per listen step).
 
   **Check:** `python tools/sp_validate_scenarios.py` prints `OK` for both files.
