@@ -102,7 +102,7 @@ Pull request into `main` by **Friday, December 4, 6 pm**.
   **Check:** run it now (no scenario files yet); it should print
   `No scenario files found` and exit 1.
 
-- [ ] **2. Unit test** `tests/test_sp_scenarios.py`
+- [x] **2. Unit test** `tests/test_sp_scenarios.py`
 
   A `unittest.TestCase` that runs the validator's checking function on all
   files and fails if any problem is returned. Import the validator by file
