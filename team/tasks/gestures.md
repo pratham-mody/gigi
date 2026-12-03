@@ -122,7 +122,7 @@ you never call the motors yourself.
 
 ### Thursday, December 3
 
-- [ ] **3. Gesture previewer** `tools/sp_preview_gestures.py`
+- [x] **3. Gesture previewer** `tools/sp_preview_gestures.py`
 
   Usage: `python tools/sp_preview_gestures.py` (all gestures) or
   `python tools/sp_preview_gestures.py sp_wave` (one gesture).
