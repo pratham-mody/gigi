@@ -209,7 +209,7 @@
       "answers": [
         {
           "type": "you_too",
-          "match_any": ["you too", "same to you", "you as well", "thanks", "thank you", "bye", "goodbye", "see you", "have a good"],
+          "match_any": ["you too", "same to you", "you as well", "thanks", "thank you", "bye", "goodbye", "see you", "have a good", "day"],
           "say": "Bye! It was nice helping you.",
           "explain": "Saying 'You too!' is a friendly way to end a conversation.",
           "face": "happy",

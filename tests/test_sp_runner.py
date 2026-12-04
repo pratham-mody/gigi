@@ -248,6 +248,19 @@ class PlayTests(unittest.TestCase):
         self.assertIsNone(movement)
         self.assertEqual(len(robot.face.frames), len(sp_runner.DEFAULT_EXPRESSIONS["celebrating"]))
 
+    def test_flat_face_loops_eye_movements_while_talking(self):
+        robot = FakeRobot([])
+        faces = {"thinking": [
+            {"eyes": ["look_left", "12"], "mouth": ["idle", "1"], "seconds": 0.5},
+            {"eyes": ["look_up", "14"], "mouth": ["idle", "1"], "seconds": 1.0},
+        ]}
+        runner, _ = make_runner(robot, expressions=faces, face_character="flat")
+        runner.say("Hmm, let me think about that for a moment, okay?", face="thinking")
+        eyes = robot.calls[-1][2]["parts"]["Eyes"]
+        self.assertEqual(eyes[0], "all")
+        self.assertEqual(set(eyes[1]), {"12", "14"})       # both movements appear
+        self.assertEqual(eyes[1][-3:], ["12", "14", "14"])  # ends on the expression's last frame
+
     def test_unknown_gesture_and_face_do_not_crash(self):
         robot = FakeRobot([])
         runner, _ = make_runner(robot)

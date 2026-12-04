@@ -56,7 +56,9 @@ def frame_numbers(character: dict) -> list[int]:
 
 def slice_for(character: dict, part: str, frame: int) -> Path:
     """The slice picture a part shows in full frame ``frame`` ("idle" wins ties)."""
-    owners = [anim for anim, frames in character["part_sequence"][part] if frame in frames]
+    # "all" is a catch-all eye animation (every frame); it never decides a picture.
+    owners = [anim for anim, frames in character["part_sequence"][part]
+              if frame in frames and anim != "all"]
     if "idle" in owners or not owners:
         return FACE_DIR / CHARACTER / part / "idle_slice_1.png"
     return FACE_DIR / CHARACTER / part / f"{owners[0]}_slice_{frame}.png"

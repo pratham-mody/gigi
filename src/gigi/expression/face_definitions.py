@@ -120,6 +120,7 @@ CHARACTERS: Dict[str, Dict[str, Any]] = {
                 ("look_up", [14]),
                 ("happy", [16]),
                 ("confused", [17]),
+                ("all", list(range(1, 18))),  # any eye frame: lets Gigi animate its eyes while talking
             ],
             "Mouth": [("idle", [1]), ("talk", list(range(1, 5))), ("smile", [8, 9]), ("frown", [10])],
             "Nose": [("idle", [1])],

@@ -103,7 +103,8 @@ FACE_SPRITES: dict[str, dict[str, dict[str, list[str]]]] = {
     },
 }
 FACE_SPRITES["flat"] = {
-    "Eyes": dict(FACE_SPRITES["fuzzy"]["Eyes"], happy=["16"], confused=["17"]),
+    "Eyes": dict(FACE_SPRITES["fuzzy"]["Eyes"], happy=["16"], confused=["17"],
+                 all=[str(i) for i in range(1, 18)]),
     "Mouth": dict(FACE_SPRITES["fuzzy"]["Mouth"], frown=["10"]),
     "Nose": {"idle": ["1"]},
 }
@@ -440,20 +441,28 @@ class SocialPracticeRunner:
                 self._print(f"Face frame {frame} failed ({exc}); skipping.")
 
     def _speaking_eyes(self, face_name: str | None, text: str = "") -> dict[str, Any] | None:
-        """Eyes of the expression's last frame, held while Gigi talks.
+        """Eye frames played while Gigi talks.
 
         Gigi's face engine plays ``parts`` frames at 0.5 s each alongside the
-        lip-sync mouth, then reverts a part to idle when its frames run out.
-        The eye frame is therefore repeated for the estimated speech length
-        (about 0.07 s per character).
+        lip-sync mouth, one animation name per part. The flat face has an
+        "all" eye animation holding every eye frame, so the expression's eye
+        movements loop for the whole sentence (about 0.07 s per character) and
+        end on its last frame. Other faces hold the last frame's eyes.
         """
         frames = self._frames(face_name)
         if not frames:
             return None
-        eyes = frames[-1]["eyes"]
         estimated_seconds = max(1.0, 0.07 * len(text))
-        repeats = int(estimated_seconds / 0.5) + 1
-        return {"parts": {"Eyes": (eyes[0], [str(eyes[1])] * repeats)}}
+        slots = int(estimated_seconds / 0.5) + 1
+        loop_sprites = FACE_SPRITES.get(self.face_character, {}).get("Eyes", {}).get("all")
+        if loop_sprites and len(frames) > 1:
+            cycle = []
+            for frame in frames:
+                cycle += [str(frame["eyes"][1])] * max(1, round(float(frame["seconds"]) / 0.5))
+            sequence = (cycle * (slots // len(cycle) + 1))[:max(slots - len(cycle), 0)] + cycle
+            return {"parts": {"Eyes": ("all", sequence)}}
+        eyes = frames[-1]["eyes"]
+        return {"parts": {"Eyes": (eyes[0], [str(eyes[1])] * slots)}}
 
     def say(self, text: str, face: str | None = None, gesture: str | None = None) -> None:
         spoken = apply_pronunciation(text, self.pronunciation)
