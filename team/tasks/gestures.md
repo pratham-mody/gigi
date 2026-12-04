@@ -60,7 +60,7 @@ you never call the motors yourself.
 
 ### Wednesday, December 2
 
-- [ ] **1. Gesture data** `sp_gestures.py`
+- [x] **1. Gesture data** `sp_gestures.py`
 
   Pure data: no imports except `from typing import Any, Dict, List`.
 
@@ -100,7 +100,7 @@ you never call the motors yourself.
   Add a short comment above each gesture saying when it is used (copy the
   meaning from the contract).
 
-- [ ] **2. Unit test** `tests/test_sp_gestures.py`
+- [x] **2. Unit test** `tests/test_sp_gestures.py`
 
   `unittest.TestCase` that loads `sp_gestures.py` **by file path** with
   `importlib.util.spec_from_file_location` (never `import gigi...`), and checks:
@@ -122,7 +122,7 @@ you never call the motors yourself.
 
 ### Thursday, December 3
 
-- [ ] **3. Gesture previewer** `tools/sp_preview_gestures.py`
+- [x] **3. Gesture previewer** `tools/sp_preview_gestures.py`
 
   Usage: `python tools/sp_preview_gestures.py` (all gestures) or
   `python tools/sp_preview_gestures.py sp_wave` (one gesture).
@@ -156,15 +156,15 @@ you never call the motors yourself.
   **Check:** run it and open every GIF. Each gesture should clearly show its
   meaning, move slowly and smoothly, and never look jerky.
 
-- [ ] **4. Commit the GIFs** in `team/previews/gestures/`.
+- [x] **4. Commit the GIFs** in `team/previews/gestures/`.
 
 ### Friday, December 4
 
-- [ ] **5. Final pass:** re-read the scenario design
+- [x] **5. Final pass:** re-read the scenario design
   (`team/reference/scenario_design.md`, "Reusable nonverbal behavior library")
   and make sure each gesture matches its description. Re-run the test and the
   previewer.
-- [ ] **6. Pull request** into `main` by 6 pm.
+- [x] **6. Pull request** into `main` by 6 pm.
 
 ### Saturday and Sunday (group robot session)
 
