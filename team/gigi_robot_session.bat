@@ -8,7 +8,7 @@ set "CODE=%ROOT%\gigi-core"
 set "PY=%ROOT%\.venv\Scripts\python.exe"
 set "SSHO=-p 2222 -o StrictHostKeyChecking=accept-new"
 set "HOST=orangepi@127.0.0.1"
-set "REMOTE=export DISPLAY=:0; [ -f ~/.Xauthority ] && export XAUTHORITY=~/.Xauthority; cd ~/Code/gigi &&"
+set "REMOTE=export DISPLAY=:0; [ -f ~/.Xauthority ] && export XAUTHORITY=~/.Xauthority; cd ~/Code/gigi && .venv/bin/python tools/sp_pause_alive.py;"
 
 if not exist "%CODE%\tools\bt_ssh.py" (
   echo Run run_gigi_laptop_test.bat once first, so the latest code is downloaded.
@@ -50,14 +50,17 @@ if "%OPT%"=="1" (
   pause & goto menu
 )
 if "%OPT%"=="2" (
-  if not exist "%USERPROFILE%\.ssh\id_ed25519.pub" ssh-keygen -t ed25519 -N "" -f "%USERPROFILE%\.ssh\id_ed25519"
-  type "%USERPROFILE%\.ssh\id_ed25519.pub" | ssh %SSHO% %HOST% "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+  REM A Gigi-only key with no passphrase, so a personal key with a passphrase never gets in the way.
+  if not exist "%USERPROFILE%\.ssh" mkdir "%USERPROFILE%\.ssh"
+  if not exist "%USERPROFILE%\.ssh\id_gigi.pub" ssh-keygen -t ed25519 -N "" -C gigi -f "%USERPROFILE%\.ssh\id_gigi"
+  findstr /c:"id_gigi" "%USERPROFILE%\.ssh\config" >nul 2>nul || (echo.& echo Host 127.0.0.1& echo   IdentityFile ~/.ssh/id_gigi& echo   IdentitiesOnly yes)>> "%USERPROFILE%\.ssh\config"
+  type "%USERPROFILE%\.ssh\id_gigi.pub" | ssh %SSHO% -o PubkeyAuthentication=no %HOST% "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
   echo Done. Gigi should not ask for a password any more.
   pause & goto menu
 )
 if "%OPT%"=="3" (
   scp -P 2222 -r src\gigi\activities\social_practice orangepi@127.0.0.1:/home/orangepi/Code/gigi/src/gigi/activities/
-  scp -P 2222 tools\sp_robot_check.py tools\sp_try_runner.py orangepi@127.0.0.1:/home/orangepi/Code/gigi/tools/
+  scp -P 2222 tools\sp_robot_check.py tools\sp_try_runner.py tools\sp_pause_alive.py orangepi@127.0.0.1:/home/orangepi/Code/gigi/tools/
   echo Copying the flat robot face ^(engine entry, sprites, full frames^) ...
   scp -P 2222 src\gigi\expression\face_definitions.py orangepi@127.0.0.1:/home/orangepi/Code/gigi/src/gigi/expression/
   scp -P 2222 -r Assets\face\flat orangepi@127.0.0.1:/home/orangepi/Code/gigi/Assets/face/
