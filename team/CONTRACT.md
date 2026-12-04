@@ -33,6 +33,7 @@ All new code lives in one folder:
 | `src/gigi/activities/social_practice/common/sp_voice.py` | Ishika | Pronunciation fixes and voice settings (data only). |
 | `tools/sp_draw_flat_face.py`, `Assets/face/flat/` | Ishika | Draws and stores the flat robot face sprites (see `team/tasks/face-voice-flat.md`). |
 | `src/gigi/expression/face_definitions.py` (`"flat"` entry only) | Pratham | Registers the flat face with Gigi's face engine. |
+| `tools/sp_build_flat_frames.py`, `Assets/face/flat face.NNN.png` | Pratham | Builds the full frames the face engine loads at startup from Ishika's slices. |
 | `tools/sp_preview_faces.py` | Ishika | Renders every expression to a GIF on a laptop. |
 | `tests/test_sp_expressions.py` | Ishika | Checks the expression data. |
 | `src/gigi/activities/social_practice/common/sp_gestures.py` | Varuna | Servo gestures (data only). |

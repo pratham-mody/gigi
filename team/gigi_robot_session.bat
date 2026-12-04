@@ -58,6 +58,10 @@ if "%OPT%"=="2" (
 if "%OPT%"=="3" (
   scp -P 2222 -r src\gigi\activities\social_practice orangepi@127.0.0.1:/home/orangepi/Code/gigi/src/gigi/activities/
   scp -P 2222 tools\sp_robot_check.py tools\sp_try_runner.py orangepi@127.0.0.1:/home/orangepi/Code/gigi/tools/
+  echo Copying the flat robot face ^(engine entry, sprites, full frames^) ...
+  scp -P 2222 src\gigi\expression\face_definitions.py orangepi@127.0.0.1:/home/orangepi/Code/gigi/src/gigi/expression/
+  scp -P 2222 -r Assets\face\flat orangepi@127.0.0.1:/home/orangepi/Code/gigi/Assets/face/
+  for %%F in ("Assets\face\flat face.*.png") do scp -P 2222 "%%F" "orangepi@127.0.0.1:/home/orangepi/Code/gigi/Assets/face/"
   echo Deployed.
   pause & goto menu
 )

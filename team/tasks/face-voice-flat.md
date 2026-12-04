@@ -148,5 +148,11 @@ tweak sizes on Saturday.
 - [x] **5. Commit** the script, all 25 PNGs, the updated expressions, test,
   previewer and previews; push; tell Pratham.
 
+**After any change to the sprites** (for example on Saturday), run both:
+`python tools/sp_draw_flat_face.py` then `python tools/sp_build_flat_frames.py`.
+The second one builds the full-frame images (`Assets/face/flat face.NNN.png`)
+that Gigi's face engine actually loads at startup; without them the robot
+falls back to the fuzzy face. Commit both the frames and the slices.
+
 On Saturday, check every face on Gigi's real screen from about 1 m away. If
 something is too small, change the constant in the script, re-run it, commit.
