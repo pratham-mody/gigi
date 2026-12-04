@@ -42,5 +42,7 @@
   {"step": "closing", "student_says": "same to you", "expect_type": "you_too"},
   {"step": "closing", "student_says": "ok", "expect_type": "FALLBACK"},
   {"step": "closing", "student_says": "what", "expect_type": "FALLBACK"},
-  {"step": "closing", "student_says": "thank you you to", "expect_type": "you_too"}
+  {"step": "closing", "student_says": "thank you you to", "expect_type": "you_too"},
+  {"step": "closing", "student_says": "you too have a nice day", "expect_type": "you_too"},
+  {"step": "closing", "student_says": "every day", "expect_type": "you_too"}
 ]
