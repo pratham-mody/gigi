@@ -64,7 +64,7 @@ SP_GESTURES: Dict[str, List[Dict[str, Any]]] = {
         {"time": 1.2, "motors": {"right_shoulder": 0.5 * RIGHT_SHOULDER_UP}},
         {"time": 1.5, "motors": {"right_shoulder": 0.35 * RIGHT_SHOULDER_UP}},
         {"time": 1.8, "motors": {"right_shoulder": 0.5 * RIGHT_SHOULDER_UP}},
-        {"time": 2.4, "motors": {"right_shoulder": 0.0}},
+        {"time": 2.4, "motors": {"right_shoulder": 0.0, "torso": 0.0}},
         {"time": 2.9, "motors": {"torso": 0.2 * TORSO_LEFT}},
         {"time": 3.6, "motors": {"torso": 0.0}},
     ],
