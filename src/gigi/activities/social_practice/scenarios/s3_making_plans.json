@@ -82,7 +82,7 @@
         },
         {
           "type": "accept",
-          "match_any": ["sure", "yes", "yeah", "love to", "sounds fun", "sounds good", "sounds great", "okay", "ok", "definitely", "id like", "of course", "why not", "great idea", "absolutely"],
+          "match_any": ["sure", "yes", "yeah", "love to", "sounds fun", "sounds good", "sounds great", "okay", "ok", "definitely", "id like", "of course", "why not", "great idea", "absolutely", "fun", "would be", "would love", "lets do", "count me in"],
           "say": "Awesome! Let's figure out when.",
           "explain": "'That sounds fun' or 'I'd love to' are natural ways to accept an invitation.",
           "face": "celebrating",
@@ -261,7 +261,7 @@
       "answers": [
         {
           "type": "goodbye",
-          "match_any": ["see you", "see ya", "bye", "goodbye", "later", "sounds good", "looking forward", "me too", "you too", "take care"],
+          "match_any": ["see you", "see ya", "bye", "goodbye", "later", "sounds good", "looking forward", "me too", "you too", "take care", "by"],
           "say": "Bye! Have a great day!",
           "explain": "A friendly 'See you!' is a natural way to end a conversation.",
           "face": "happy",
