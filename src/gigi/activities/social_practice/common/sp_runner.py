@@ -112,14 +112,23 @@ FALLBACK_FACE = "fuzzy"
 
 
 def face_files(character: str, assets_dir: Path) -> list[Path]:
-    """Every sprite file Gigi's face engine loads for ``character``."""
+    """Every file Gigi's face engine opens for ``character`` at startup.
+
+    The engine re-cuts the slices from the full frames
+    ``Assets/face/<character> face.NNN.png`` on every start, so both the full
+    frames and the slices must exist (see tools/sp_build_flat_frames.py).
+    """
     root = assets_dir / "face" / character
-    return [
+    slices = [
         root / part / f"{animation}_slice_{frame}.png"
         for part, animations in FACE_SPRITES[character].items()
         for animation, frames in animations.items()
         for frame in frames
     ]
+    numbers = sorted({int(f) for animations in FACE_SPRITES[character].values()
+                      for frames in animations.values() for f in frames})
+    frames = [assets_dir / "face" / f"{character} face.{n:03}.png" for n in numbers]
+    return frames + slices
 
 
 def choose_face_character(assets_dir: Path | None = None, preferred: str = PREFERRED_FACE) -> str:

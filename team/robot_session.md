@@ -40,6 +40,10 @@ Commands marked "on Gigi" run in the SSH shell from `~/Code/gigi`. Tests and
 6. **Deploy our folder** (from the laptop, repository root):
    `scp -r src/gigi/activities/social_practice gigi-bt:/home/orangepi/Code/gigi/src/gigi/activities/`
    `scp tools/sp_robot_check.py gigi-bt:/home/orangepi/Code/gigi/tools/`
+   Flat face (all three are needed, or Gigi falls back to the fuzzy face):
+   `scp src/gigi/expression/face_definitions.py gigi-bt:/home/orangepi/Code/gigi/src/gigi/expression/`
+   `scp -r Assets/face/flat "Assets/face/flat face."*.png gigi-bt:/home/orangepi/Code/gigi/Assets/face/`
+   Easiest on Windows: `team\gigi_robot_session.bat`, option 3, does all of this.
 7. **Display for SSH runs:** on Gigi, `systemctl cat gigi-bluetooth.service` and copy its `DISPLAY` / `XAUTHORITY` values, then `export DISPLAY=:0` (and `XAUTHORITY=...` if listed) in the SSH shell. Alternative: launch from the Gigi Web App.
 8. **Smoke test:** `cd ~/Code/gigi && .venv/bin/python src/gigi/activities/social_practice/social_practice.py --keyboard-only --scenario s1`. Press Enter; Gigi should wake, turn and talk. Press `q` then Enter to stop.
 
@@ -59,6 +63,9 @@ Run `python -m unittest tests.test_sp_gestures` after every change, push, redepl
 ## Block 2: faces (20 min, Ishika)
 
 `.venv/bin/python tools/sp_robot_check.py faces`
+
+The terminal should print `[SocialPractice] Face: flat` when the activity
+starts. If it says `fuzzy`, the flat face files did not reach Gigi: redeploy.
 
 Stand about 1 m away (where a student sits). Each face should be readable at
 that distance. If one is too subtle (for example `puzzled`), change its frames

@@ -123,6 +123,29 @@ class FaceCharacterTests(unittest.TestCase):
             files[-1].write_bytes(b"png")
             self.assertEqual(sp_runner.choose_face_character(assets), "flat")
 
+    def test_flat_needs_full_frames_too(self):
+        names = [p.name for p in sp_runner.face_files("flat", Path("A"))]
+        self.assertIn("flat face.001.png", names)
+        self.assertIn("flat face.017.png", names)
+
+    def test_repo_flat_face_is_robot_ready(self):
+        """The engine re-cuts slices from full frames; they must match the slices."""
+        import math
+        from PIL import Image
+        assets = COMMON_DIR.parents[4] / "Assets"
+        missing = [str(p) for p in sp_runner.face_files("flat", assets) if not p.exists()]
+        self.assertEqual(missing, [], "run tools/sp_build_flat_frames.py")
+        bounds = {"Eyes": (0, 0.41), "Nose": (0.41, 0.65), "Mouth": (0.65, 1)}
+        for part, animations in sp_runner.FACE_SPRITES["flat"].items():
+            top, bottom = bounds[part]
+            for animation, frames in animations.items():
+                for n in frames:
+                    full = Image.open(assets / "face" / f"flat face.{int(n):03}.png").convert("RGB")
+                    w, h = full.size
+                    cut = full.crop((0, math.floor(h * top), w, math.floor(h * bottom)))
+                    sprite = Image.open(assets / "face" / "flat" / part / f"{animation}_slice_{n}.png").convert("RGB")
+                    self.assertEqual(cut.tobytes(), sprite.tobytes(), f"{part} {animation} {n}")
+
     def test_fit_expressions_replaces_unknown_sprites(self):
         expressions = {"happy": [{"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 1.0}]}
         on_fuzzy = sp_runner.fit_expressions(expressions, "fuzzy")
