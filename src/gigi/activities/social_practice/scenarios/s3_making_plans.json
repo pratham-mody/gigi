@@ -12,8 +12,8 @@
       "answers": [
         {
           "type": "positive_ask_back",
-          "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours"],
-          "match_none": ["not good", "not great", "not well", "not so good", "tired", "stressed", "awful", "terrible", "bad week", "long week", "long day", "exhausted"],
+          "match_any": ["how about you", "how about yours", "what about you", "what about yours", "and you", "and yours", "how are you", "how is yours", "hows yours", "how was yours", "about you", "about yours"],
+          "match_none": ["not good", "not great", "not well", "not so good", "tired", "stressed", "awful", "terrible", "bad week", "long week", "long day", "exhausted", "busy", "rough"],
           "say": "Going well, thanks for asking! I was thinking about doing something fun this weekend.",
           "face": "celebrating",
           "gesture": "sp_celebrate",

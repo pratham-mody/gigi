@@ -1,5 +1,11 @@
 [
   {"step": "week_check", "student_says": "pretty good how about yours", "expect_type": "positive_ask_back"},
+  {"step": "week_check", "student_says": "good about you", "expect_type": "positive_ask_back"},
+  {"step": "week_check", "student_says": "pretty good about yours", "expect_type": "positive_ask_back"},
+  {"step": "week_check", "student_says": "pretty busy how about you", "expect_type": "negative"},
+  {"step": "week_check", "student_says": "pretty busy about you", "expect_type": "negative"},
+  {"step": "week_check", "student_says": "it was rough how about you", "expect_type": "negative"},
+  {"step": "week_check", "student_says": "not bad how about you", "expect_type": "positive_ask_back"},
   {"step": "week_check", "student_says": "good and you", "expect_type": "positive_ask_back"},
   {"step": "week_check", "student_says": "pretty good", "expect_type": "positive"},
   {"step": "week_check", "student_says": "not bad", "expect_type": "positive"},
