@@ -223,6 +223,27 @@ class EntryPointTests(unittest.TestCase):
         finally:
             sys.argv = saved
 
+    def test_closing_returns_gigi_home(self):
+        sys.path.insert(0, str(PACKAGE_DIR))
+        import social_practice
+
+        class Runner:
+            def __init__(self, interrupts):
+                self.moves, self.interrupts = [], interrupts
+
+            def move(self, name):
+                self.moves.append(name)
+                if self.interrupts:
+                    self.interrupts -= 1
+                    raise KeyboardInterrupt
+
+        calm = Runner(0)
+        social_practice.return_home(calm)
+        self.assertEqual(calm.moves, ["sp_home"])
+        impatient = Runner(1)  # a second Ctrl+C during the move retries once
+        social_practice.return_home(impatient)
+        self.assertEqual(impatient.moves, ["sp_home", "sp_home"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -103,6 +103,21 @@ def _script_args(argv: Sequence[str] | None) -> list[str]:
     return args
 
 
+def return_home(runner: "sp_runner.SocialPracticeRunner") -> None:
+    """Bring Gigi out of the turned-away sleep pose (torso and neck to center)
+    when the activity closes, including after Ctrl+C."""
+    print("[SocialPractice] Returning to the home position...")
+    for _ in range(2):  # a second Ctrl+C during the move would cut it short
+        try:
+            runner.move("sp_home")
+            return
+        except KeyboardInterrupt:
+            print("[SocialPractice] Still centering, please wait...")
+        except Exception as exc:
+            print(f"[SocialPractice] home warning: {exc}")
+            return
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(_script_args(argv))
     wake_mode = "keyboard" if args.keyboard_only else args.wake
@@ -140,6 +155,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     finally:
         if proximity is not None:
             proximity.close()
+        return_home(runner)
         try:
             robot.stop_character()
         except Exception as exc:
