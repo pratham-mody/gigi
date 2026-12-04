@@ -65,5 +65,10 @@
   {"step": "closing", "student_says": "sounds good see you later", "expect_type": "goodbye"},
   {"step": "closing", "student_says": "ok", "expect_type": "FALLBACK"},
   {"step": "closing", "student_says": "what time again", "expect_type": "FALLBACK"},
-  {"step": "closing", "student_says": "sea you", "expect_type": "goodbye"}
+  {"step": "closing", "student_says": "sea you", "expect_type": "goodbye"},
+  {"step": "suggest", "student_says": "that would be found", "expect_type": "accept"},
+  {"step": "suggest", "student_says": "sos fun", "expect_type": "accept"},
+  {"step": "suggest", "student_says": "that would be fun but i cant this week", "expect_type": "decline"},
+  {"step": "suggest", "student_says": "maybe that would be fun", "expect_type": "maybe"},
+  {"step": "closing", "student_says": "by he", "expect_type": "goodbye"}
 ]
