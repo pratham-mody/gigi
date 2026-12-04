@@ -108,7 +108,7 @@ tweak sizes on Saturday.
 
 ## Checklist
 
-- [ ] **1. Drawing script** `tools/sp_draw_flat_face.py`
+- [x] **1. Drawing script** `tools/sp_draw_flat_face.py`
 
   `python tools/sp_draw_flat_face.py` writes all 25 files above (creating
   folders), prints each path, and prints `25 sprites written`. Pillow only.
@@ -117,13 +117,13 @@ tweak sizes on Saturday.
   `python -c "import sys; sys.path.insert(0,'src/gigi/activities/social_practice/common'); import sp_runner; print(sp_runner.choose_face_character())"`
   prints `flat`.
 
-- [ ] **2. Point the test and previewer at the flat face.** In
+- [x] **2. Point the test and previewer at the flat face.** In
   `tests/test_sp_expressions.py` and `tools/sp_preview_faces.py`, change the
   sprite folder from `Assets/face/fuzzy` to `Assets/face/flat` (one constant
   each, `FACE_CHARACTER = "flat"`). Add the new animations to the allowed
   lists: Eyes `happy` (16) and `confused` (17); Mouth `frown` (10).
 
-- [ ] **3. Update expressions** in `sp_expressions.py` to use the new shapes.
+- [x] **3. Update expressions** in `sp_expressions.py` to use the new shapes.
   Starting design:
 
   | Name | Frames (eyes / mouth / seconds) |
@@ -141,11 +141,11 @@ tweak sizes on Saturday.
 
   **Check:** `python -m unittest tests.test_sp_expressions -v` passes.
 
-- [ ] **4. Regenerate previews:** `python tools/sp_preview_faces.py`, open
+- [x] **4. Regenerate previews:** `python tools/sp_preview_faces.py`, open
   `team/previews/faces/all_expressions.png` and compare with the reference.
   Adjust numbers in the drawing script until it matches, re-run 1 and 4.
 
-- [ ] **5. Commit** the script, all 25 PNGs, the updated expressions, test,
+- [x] **5. Commit** the script, all 25 PNGs, the updated expressions, test,
   previewer and previews; push; tell Pratham.
 
 On Saturday, check every face on Gigi's real screen from about 1 m away. If

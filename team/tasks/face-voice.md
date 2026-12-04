@@ -60,7 +60,7 @@ face engine; you never call the face engine yourself.
 
 ### Wednesday, December 2
 
-- [ ] **1. Expression data** `sp_expressions.py`
+- [x] **1. Expression data** `sp_expressions.py`
 
   Pure data: no imports except `from typing import Dict, List`. One
   top-level variable `EXPRESSIONS` with exactly these 10 keys:
@@ -86,7 +86,7 @@ face engine; you never call the face engine yourself.
   Add a short comment above each expression saying when it is used (copy the
   meaning from the contract).
 
-- [ ] **2. Unit test** `tests/test_sp_expressions.py`
+- [x] **2. Unit test** `tests/test_sp_expressions.py`
 
   `unittest.TestCase` that loads `sp_expressions.py` **by file path** with
   `importlib.util.spec_from_file_location` (never `import gigi...`), and checks:
@@ -100,7 +100,7 @@ face engine; you never call the face engine yourself.
 
   **Check:** `python -m unittest tests.test_sp_expressions -v` passes.
 
-- [ ] **3. Face previewer** `tools/sp_preview_faces.py`
+- [x] **3. Face previewer** `tools/sp_preview_faces.py`
 
   Usage: `python tools/sp_preview_faces.py`
 
@@ -124,9 +124,9 @@ face engine; you never call the face engine yourself.
 
 ### Thursday, December 3
 
-- [ ] **4. Commit the GIFs and PNG** in `team/previews/faces/` (the team uses
+- [x] **4. Commit the GIFs and PNG** in `team/previews/faces/` (the team uses
   them in the slides).
-- [ ] **5. Voice data** `sp_voice.py`
+- [x] **5. Voice data** `sp_voice.py`
 
   Pure data, no imports. One variable:
 
@@ -144,7 +144,7 @@ face engine; you never call the face engine yourself.
   and any names in Khushi's lines. Ask Khushi on Thursday for her unusual
   words.
 
-- [ ] **6. Voice check sheet** `team/voice_check.md`
+- [x] **6. Voice check sheet** `team/voice_check.md`
 
   A table the team fills in during the Saturday robot session: one row per
   line Gigi says in all three scenarios (copy from Khushi's JSON files on
@@ -154,9 +154,9 @@ face engine; you never call the face engine yourself.
 
 ### Friday, December 4
 
-- [ ] **7. Final pass:** update `sp_voice.py` with Khushi's word list (she
+- [x] **7. Final pass:** update `sp_voice.py` with Khushi's word list (she
   sends it by Friday noon), re-run the previewer and the test.
-- [ ] **8. Pull request** into `main` by 6 pm.
+- [x] **8. Pull request** into `main` by 6 pm.
 
 ### Saturday and Sunday (group robot session)
 
