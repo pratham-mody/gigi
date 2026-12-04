@@ -64,6 +64,11 @@ Run `python -m unittest tests.test_sp_gestures` after every change, push, redepl
 
 `.venv/bin/python tools/sp_robot_check.py faces`
 
+> **Speaker silent or "Device or resource busy" in the output?** Gigi's idle
+> "alive mode" is holding the speaker. The session menu pauses it before every
+> test (`tools/sp_pause_alive.py`). By hand: `.venv/bin/python tools/sp_pause_alive.py`
+> on Gigi; resume it after the session with `--wake`.
+
 The terminal should print `[SocialPractice] Face: flat` when the activity
 starts. If it says `fuzzy`, the flat face files did not reach Gigi: redeploy.
 
