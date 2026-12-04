@@ -145,7 +145,7 @@ tweak sizes on Saturday.
   `team/previews/faces/all_expressions.png` and compare with the reference.
   Adjust numbers in the drawing script until it matches, re-run 1 and 4.
 
-- [ ] **5. Commit** the script, all 25 PNGs, the updated expressions, test,
+- [x] **5. Commit** the script, all 25 PNGs, the updated expressions, test,
   previewer and previews; push; tell Pratham.
 
 On Saturday, check every face on Gigi's real screen from about 1 m away. If
