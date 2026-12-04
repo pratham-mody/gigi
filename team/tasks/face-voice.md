@@ -100,7 +100,7 @@ face engine; you never call the face engine yourself.
 
   **Check:** `python -m unittest tests.test_sp_expressions -v` passes.
 
-- [ ] **3. Face previewer** `tools/sp_preview_faces.py`
+- [x] **3. Face previewer** `tools/sp_preview_faces.py`
 
   Usage: `python tools/sp_preview_faces.py`
 
@@ -124,7 +124,7 @@ face engine; you never call the face engine yourself.
 
 ### Thursday, December 3
 
-- [ ] **4. Commit the GIFs and PNG** in `team/previews/faces/` (the team uses
+- [x] **4. Commit the GIFs and PNG** in `team/previews/faces/` (the team uses
   them in the slides).
 - [ ] **5. Voice data** `sp_voice.py`
 

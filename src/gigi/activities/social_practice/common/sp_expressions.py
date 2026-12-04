@@ -22,7 +22,7 @@ EXPRESSIONS: Dict[str, List[dict]] = {
     ],
     # Friendly smile. Greetings, introductions, positive moments.
     "happy": [
-        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 1.0},
+        {"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 1.0},
     ],
     # Attentive neutral face while the student talks.
     "listening": [
@@ -34,22 +34,21 @@ EXPRESSIONS: Dict[str, List[dict]] = {
         {"eyes": ["look_left", "12"], "mouth": ["idle", "1"], "seconds": 0.8},
         {"eyes": ["look_up", "14"], "mouth": ["idle", "1"], "seconds": 0.6},
     ],
-    # Big smile with lively eyes. A good answer or a completed task.
+    # Happy eyes and a big open smile. A good answer or a completed task.
     "celebrating": [
-        {"eyes": ["look_up", "14"], "mouth": ["smile", "9"], "seconds": 0.4},
-        {"eyes": ["idle", "1"], "mouth": ["smile", "9"], "seconds": 0.4},
-        {"eyes": ["look_up", "14"], "mouth": ["smile", "9"], "seconds": 0.4},
-        {"eyes": ["idle", "1"], "mouth": ["smile", "9"], "seconds": 1.0},
+        {"eyes": ["happy", "16"], "mouth": ["smile", "9"], "seconds": 0.4},
+        {"eyes": ["idle", "1"], "mouth": ["smile", "9"], "seconds": 0.3},
+        {"eyes": ["happy", "16"], "mouth": ["smile", "9"], "seconds": 1.0},
     ],
     # Gentle, warm smile. Incomplete answer, retry prompt, "no rush".
     "encouraging": [
-        {"eyes": ["look_down", "15"], "mouth": ["smile", "8"], "seconds": 0.5},
-        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 1.0},
+        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 0.5},
+        {"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 1.0},
     ],
-    # Eyes to one side, neutral mouth. Answer unclear, or Gigi asks to clarify.
+    # One normal eye, one small round eye with a brow, and a frown. The
+    # answer was unclear, or Gigi asks for clarification.
     "puzzled": [
-        {"eyes": ["look_left", "12"], "mouth": ["idle", "1"], "seconds": 0.6},
-        {"eyes": ["look_left", "13"], "mouth": ["idle", "1"], "seconds": 0.8},
+        {"eyes": ["confused", "17"], "mouth": ["frown", "10"], "seconds": 1.2},
     ],
     # Soft smile with a small downward glance. Calm acceptance, for example
     # when the student declines an invitation.
