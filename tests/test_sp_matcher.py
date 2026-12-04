@@ -24,6 +24,8 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(m.normalize("How about two thirty p.m.?"), "how about 2 30 pm")
         self.assertEqual(m.normalize("three o clock"), "3 oclock")
         self.assertEqual(m.normalize("Saturday at 2pm"), "saturday at 2 pm")
+        self.assertEqual(m.normalize("How about we do 5p? Yeah."), "how about we do 5 pm yeah")
+        self.assertEqual(m.normalize("5 p.m works for me."), "5 pm works for me")
 
     def test_empty(self):
         self.assertEqual(m.normalize(""), "")
@@ -101,6 +103,7 @@ class SlotTests(unittest.TestCase):
     def test_time(self):
         self.assertEqual(m.extract_slot("time", "two thirty pm"), "2:30 PM")
         self.assertEqual(m.extract_slot("time", "Saturday at 2pm"), "2 PM")
+        self.assertEqual(m.extract_slot("time", "How about we do 5p? Yeah."), "5 PM")
         self.assertEqual(m.extract_slot("time", "3 o'clock"), "3 o'clock")
         self.assertIsNone(m.extract_slot("time", "in the afternoon"))
         self.assertIsNone(m.extract_slot("time", "13 pm"))

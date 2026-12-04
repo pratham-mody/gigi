@@ -1,5 +1,8 @@
 # Task: Face and voice (owner: Ishika, branch: `face-voice`)
 
+> **Update Dec 3:** after this checklist, continue with
+> `team/tasks/face-voice-flat.md` (the flat, non-humanoid robot face).
+
 You design Gigi's 10 facial expressions using the face images that already
 exist in the repository, build a previewer that turns them into GIFs on your
 laptop, and prepare pronunciation fixes for Gigi's voice.

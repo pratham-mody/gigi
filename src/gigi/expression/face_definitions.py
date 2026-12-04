@@ -101,6 +101,30 @@ CHARACTERS: Dict[str, Dict[str, Any]] = {
             "Nose": [("idle", [1])],
         },
     },
+    # Team Compass Social Practice: flat, non-humanoid robot face (dark
+    # background, cyan shapes). Same frame numbers as "fuzzy" so expressions
+    # stay compatible, plus "happy" and "confused" eyes and a "frown" mouth.
+    # Sprites live in Assets/face/flat/<Part>/<animation>_slice_<n>.png and are
+    # drawn by tools/sp_draw_flat_face.py. Only Social Practice selects it.
+    "flat": {
+        "name": "flat",
+        "base_image_name": "flat face.",
+        "part_slices": {"Eyes": [0, 0.41], "Nose": [0.41, 0.65], "Mouth": [0.65, 1]},
+        "part_sequence": {
+            "Eyes": [
+                ("idle", [1]),
+                ("blink", list(range(1, 8))),
+                ("look_right", [10, 11]),
+                ("look_left", [12, 13]),
+                ("look_down", [15]),
+                ("look_up", [14]),
+                ("happy", [16]),
+                ("confused", [17]),
+            ],
+            "Mouth": [("idle", [1]), ("talk", list(range(1, 5))), ("smile", [8, 9]), ("frown", [10])],
+            "Nose": [("idle", [1])],
+        },
+    },
     "tutti": {
         "name": "tutti",
         "base_image_name": "tutti face.00",

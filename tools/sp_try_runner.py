@@ -115,7 +115,10 @@ def build_robot():
             f"Gigi is not installed in this Python ({exc}). From the repository root run:\n"
             "    pip install -e ."
         )
-    return GigiRobot(character_name="fuzzy", wakeup=True, activity="Social_Practice", full_screen=False)
+    import sp_runner
+
+    return GigiRobot(character_name=sp_runner.choose_face_character(), wakeup=True,
+                     activity="Social_Practice", full_screen=False)
 
 
 def mic_check(runner, tries: int = 3) -> None:
@@ -146,6 +149,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--typed", action="store_true", help="Type replies instead of using the microphone")
     parser.add_argument("--mic-check", action="store_true", help="Only measure listening (3 tries)")
     parser.add_argument("--silence", type=float, default=3.0, help="Pause in seconds that ends a turn (default 3.0)")
+    parser.add_argument("--speech-threshold", type=float, default=0.15,
+                        help="Share of audio frames that must be speech (default 0.15)")
     parser.add_argument("--log", help="Folder for a text-only session log")
     args = parser.parse_args(argv)
 
@@ -156,9 +161,11 @@ def main(argv: list[str]) -> int:
     robot = build_robot()
     runner = sp_runner.SocialPracticeRunner(
         robot,
+        face_character=getattr(getattr(robot, "face", None), "character", {}).get("name", "fuzzy"),
         operator=sp_runner.OperatorConsole().start() if not args.typed else None,
         typed_input=input if args.typed else None,
         silence_seconds=args.silence,
+        speech_threshold=args.speech_threshold,
         log_dir=args.log,
     )
     runner.prepare_robot()

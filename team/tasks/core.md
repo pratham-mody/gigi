@@ -15,7 +15,8 @@ the formats defined there.**
 - `src/gigi/activities/social_practice/common/sp_flow.py`
 - `src/gigi/activities/social_practice/common/sp_runner.py`
 - `src/gigi/activities/social_practice/common/sp_proximity.py`
-- `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`
+- `tools/sp_chat_sim.py`, `tools/sp_check_matching.py`, `tools/sp_try_runner.py`,
+  `tools/sp_setup_windows.py`, `tools/sp_robot_check.py`
 - `tests/test_sp_matcher.py`, `tests/test_sp_flow.py`
 - `.github/workflows/team-checks.yml` (fast CI for our files; Gigi's own CI
   workflow currently fails on Ubuntu 24.04 at `libgl1-mesa-glx`, unrelated to us)
@@ -179,7 +180,7 @@ fork easy to update from `gogordon-iu/gigi`.
 
 ## Friday, December 4
 
-- [ ] **10. `sp_proximity.py`**: VL53L1X on the same I2C bus as the PCA9685
+- [x] **10. `sp_proximity.py`**: VL53L1X on the same I2C bus as the PCA9685
   (Gigi uses `/dev/i2c-3`; check with `sudo i2cdetect -y 3`: expect `0x29`
   for the sensor and `0x40` for the servo board). Library: `pip install
   vl53l1x` in the robot's `.venv` (needs internet on the robot once: Ethernet
@@ -190,7 +191,7 @@ fork easy to update from `gogordon-iu/gigi`.
   `available = False` and the entry point falls back to "say hi or press
   Enter to start". Never crash the activity because of the sensor.
 
-- [ ] **11. `social_practice.py` entry point**
+- [x] **11. `social_practice.py` entry point**
   - Args: `--scenario <id>` (skip the menu), `--no-proximity`.
   - Startup: robot, disable vision, register gestures, `sleeping` face,
     `sp_sleep_pose`.
@@ -231,7 +232,7 @@ fork easy to update from `gogordon-iu/gigi`.
   - Calibration: if `motorData_calibrated.json` is missing or uncalibrated,
     run `gigi calibrate` tonight, not Saturday.
 
-- [ ] **14. Write `team/robot_session.md`**: the Saturday run sheet (who does
+- [x] **14. Write `team/robot_session.md`**: the Saturday run sheet (who does
   what, in what order, and how to log fixes).
 
 ## Saturday, December 5 (group on Gigi)
