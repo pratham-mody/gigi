@@ -144,7 +144,7 @@ face engine; you never call the face engine yourself.
   and any names in Khushi's lines. Ask Khushi on Thursday for her unusual
   words.
 
-- [ ] **6. Voice check sheet** `team/voice_check.md`
+- [x] **6. Voice check sheet** `team/voice_check.md`
 
   A table the team fills in during the Saturday robot session: one row per
   line Gigi says in all three scenarios (copy from Khushi's JSON files on
