@@ -30,9 +30,8 @@ EXPRESSIONS: Dict[str, List[dict]] = {
     ],
     # Looking up and to the side. Processing, or a deliberate pause.
     "thinking": [
-        {"eyes": ["look_up", "14"], "mouth": ["idle", "1"], "seconds": 0.8},
-        {"eyes": ["look_left", "12"], "mouth": ["idle", "1"], "seconds": 0.8},
-        {"eyes": ["look_up", "14"], "mouth": ["idle", "1"], "seconds": 0.6},
+        {"eyes": ["look_left", "12"], "mouth": ["idle", "1"], "seconds": 0.6},
+        {"eyes": ["look_up", "14"], "mouth": ["idle", "1"], "seconds": 1.0},
     ],
     # Happy eyes and a big open smile. A good answer or a completed task.
     "celebrating": [
@@ -42,8 +41,8 @@ EXPRESSIONS: Dict[str, List[dict]] = {
     ],
     # Gentle, warm smile. Incomplete answer, retry prompt, "no rush".
     "encouraging": [
-        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 0.5},
-        {"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 1.0},
+        {"eyes": ["happy", "16"], "mouth": ["smile", "8"], "seconds": 0.4},
+        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 1.0},
     ],
     # One normal eye, one small round eye with a brow, and a frown. The
     # answer was unclear, or Gigi asks for clarification.
@@ -53,8 +52,8 @@ EXPRESSIONS: Dict[str, List[dict]] = {
     # Soft smile with a small downward glance. Calm acceptance, for example
     # when the student declines an invitation.
     "understanding": [
-        {"eyes": ["look_down", "15"], "mouth": ["smile", "8"], "seconds": 0.6},
-        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 1.0},
+        {"eyes": ["idle", "1"], "mouth": ["smile", "8"], "seconds": 0.4},
+        {"eyes": ["look_down", "15"], "mouth": ["smile", "8"], "seconds": 1.0},
     ],
     # Animated nod with the eyes (down, up, down, up) and a smile.
     # Acknowledging the student.
