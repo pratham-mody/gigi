@@ -126,7 +126,7 @@ face engine; you never call the face engine yourself.
 
 - [x] **4. Commit the GIFs and PNG** in `team/previews/faces/` (the team uses
   them in the slides).
-- [ ] **5. Voice data** `sp_voice.py`
+- [x] **5. Voice data** `sp_voice.py`
 
   Pure data, no imports. One variable:
 
@@ -154,7 +154,7 @@ face engine; you never call the face engine yourself.
 
 ### Friday, December 4
 
-- [ ] **7. Final pass:** update `sp_voice.py` with Khushi's word list (she
+- [x] **7. Final pass:** update `sp_voice.py` with Khushi's word list (she
   sends it by Friday noon), re-run the previewer and the test.
 - [ ] **8. Pull request** into `main` by 6 pm.
 
