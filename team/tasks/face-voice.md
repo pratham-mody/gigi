@@ -156,7 +156,7 @@ face engine; you never call the face engine yourself.
 
 - [x] **7. Final pass:** update `sp_voice.py` with Khushi's word list (she
   sends it by Friday noon), re-run the previewer and the test.
-- [ ] **8. Pull request** into `main` by 6 pm.
+- [x] **8. Pull request** into `main` by 6 pm.
 
 ### Saturday and Sunday (group robot session)
 
